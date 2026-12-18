@@ -1,0 +1,2029 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Nahian Nowrin Neha — Animated Code</title>
+<meta name="description" content="Ekta chhoto animated code: code type hoy, Nahian Nowrin Neha-r pic ashe, tarpor ashol lily fuler video ar platypus." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#141019;
+    --ink-2:#1c1524;
+    --panel:#1a1422;
+    --line:rgba(255,214,224,.13);
+    --text:#f6ecf1;
+    --muted:#b9a5b6;
+    --coral:#ff7a6b;
+    --rose:#ff9db4;
+    --pink:#ffd3df;
+    --mint:#7fe7c4;
+    --gold:#ffc86b;
+    --violet:#b79cff;
+    --paper:#fff2e9;
+    --paper-ink:#43262e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{
+    margin:0;
+    color:var(--text);
+    font-family:"Hind Siliguri",system-ui,sans-serif;
+    background:
+      radial-gradient(rgba(255,211,223,.16) 1px, transparent 1.4px) 0 0/46px 46px,
+      linear-gradient(rgba(255,214,224,.045) 1px, transparent 1px) 0 0/100% 56px,
+      linear-gradient(90deg, rgba(255,214,224,.045) 1px, transparent 1px) 0 0/56px 100%,
+      var(--ink);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  button,a.btn{min-height:44px}
+  .wrap{max-width:1160px;margin:0 auto;padding:26px 20px 10px;position:relative;z-index:1}
+
+  /* ashol pond-lily video, hero-r pichone — pic ar terminal tar uporei thake */
+  .ambient{
+    position:absolute;top:0;left:0;right:0;height:800px;overflow:hidden;
+    pointer-events:none;z-index:0;
+  }
+  .ambient video,.ambient .ambient-poster{
+    position:absolute;inset:0;
+    width:100%;height:100%;object-fit:cover;object-position:50% 36%;display:block;
+    filter:saturate(1.18) brightness(.78);
+    animation:ambientDrift 20s ease-in-out infinite alternate;
+  }
+  .ambient .ambient-poster{opacity:.5}
+  .ambient video{opacity:0;transition:opacity .8s ease}
+  .ambient video.is-playing{opacity:.5}
+  @keyframes ambientDrift{from{transform:scale(1.02)}to{transform:scale(1.09) translateX(-1.2%)}}
+  .ambient::after{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(90deg, rgba(20,16,25,.94) 0%, rgba(20,16,25,.78) 38%, rgba(20,16,25,.42) 72%, rgba(20,16,25,.66) 100%),
+      linear-gradient(180deg, rgba(20,16,25,.5) 0%, transparent 30%, rgba(20,16,25,.55) 72%, var(--ink) 99%);
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    display:grid;gap:26px 44px;align-items:start;
+    grid-template-columns:1.08fr .92fr;
+    grid-template-areas:"code photo" "controls photo";
+  }
+  .code-col{grid-area:code;min-width:0}
+  .controls{grid-area:controls}
+  .photo-card{grid-area:photo}
+  .hello{
+    margin:6px 0 4px;font-family:"Caveat",cursive;font-size:clamp(24px,3.4vw,32px);
+    color:var(--rose);transform:rotate(-1.2deg);
+  }
+  h1{
+    margin:0 0 20px;font-family:"Playfair Display",serif;font-weight:800;
+    font-size:clamp(30px,4.6vw,50px);line-height:1.08;letter-spacing:.2px;
+  }
+  h1 em{font-style:italic;color:var(--coral)}
+  h1 .mono{font-family:"JetBrains Mono",monospace;font-size:.72em;color:var(--mint);font-weight:700}
+
+  /* terminal */
+  .terminal{
+    background:linear-gradient(180deg,#211829,#171020);
+    border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    box-shadow:0 30px 60px -24px rgba(0,0,0,.75), 0 0 0 1px rgba(0,0,0,.4), 0 18px 44px -30px rgba(255,122,107,.45);
+  }
+  .term-bar{
+    display:flex;align-items:center;gap:8px;padding:11px 14px;
+    background:rgba(255,255,255,.035);border-bottom:1px solid var(--line);
+    font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted);
+  }
+  .dot{width:11px;height:11px;border-radius:50%}
+  .dot.r{background:#ff6b5e}.dot.y{background:#ffc86b}.dot.g{background:#51d99a}
+  .term-name{margin-left:8px;color:var(--pink);font-weight:600}
+  .term-status{
+    margin-left:auto;display:inline-flex;align-items:center;gap:6px;
+    font-size:11px;letter-spacing:.4px;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap;
+  }
+  .term-status i{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:pulse 1s infinite}
+  body.is-revealed .term-status i{background:#51d99a;animation:none}
+  @keyframes pulse{50%{opacity:.25}}
+  .code{
+    padding:16px 16px 10px;font-family:"JetBrains Mono",monospace;
+    font-size:clamp(11.5px,1.55vw,14.5px);line-height:1.85;min-height:286px;
+  }
+  .cl{display:flex;gap:14px}
+  .cl .no{color:#5d4c68;user-select:none;width:1.2em;text-align:right;flex:none}
+  .cl .tx{white-space:pre-wrap;word-break:break-word;min-width:0}
+  .kw{color:var(--violet);font-weight:600}
+  .var{color:#8fd8ff}
+  .prop{color:var(--pink)}
+  .str{color:var(--gold)}
+  .fn{color:var(--mint)}
+  .cm{color:#7d6b88;font-style:italic}
+  .pn{color:#cdbdd4}
+  .cursor{
+    display:inline-block;width:8px;height:1.15em;vertical-align:text-bottom;
+    background:var(--coral);margin-left:2px;animation:blink .8s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0}}
+  .console{
+    border-top:1px dashed var(--line);padding:11px 16px 14px;
+    font-family:"JetBrains Mono",monospace;font-size:12.5px;color:#8d7a97;min-height:46px;
+  }
+  .console .ok{color:var(--mint)}
+  .console .heart-txt{color:var(--rose)}
+
+  .controls{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{
+    appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+    font-family:"Hind Siliguri",sans-serif;font-size:15.5px;font-weight:600;
+    padding:10px 18px;border-radius:999px;text-decoration:none;
+    border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.045);
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:hover{background:rgba(255,157,180,.14);border-color:rgba(255,157,180,.45)}
+  .btn:active{transform:scale(.96)}
+  .btn.primary{background:var(--coral);border-color:var(--coral);color:#2b0f14}
+  .btn.primary:hover{background:#ff8d7e}
+  .btn svg{width:17px;height:17px;flex:none}
+
+  /* photo */
+  .photo-card{margin:0;position:relative;justify-self:center;width:min(100%,440px)}
+  .photo-frame{
+    position:relative;overflow:hidden;cursor:pointer;
+    border-radius:220px 220px 22px 22px;
+    border:1px solid rgba(255,157,180,.4);
+    outline:1px solid rgba(255,157,180,.16);outline-offset:7px;
+    background:#241726;aspect-ratio:4/4.7;
+    box-shadow:0 36px 70px -26px rgba(0,0,0,.85), 0 24px 60px -34px rgba(255,122,107,.55);
+  }
+  .photo-frame img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;
+    opacity:0;transform:scale(1.1);clip-path:inset(100% 0 0 0);
+    transition:clip-path 1.35s cubic-bezier(.65,0,.2,1), opacity .5s ease, transform 1.8s cubic-bezier(.2,.7,.2,1);
+  }
+  body.is-revealed .photo-frame img{opacity:1;transform:scale(1);clip-path:inset(0 0 0 0)}
+  .photo-wait{
+    position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;
+    align-items:center;justify-content:center;text-align:center;padding:20px;
+    font-family:"JetBrains Mono",monospace;font-size:13px;color:#a98fae;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,211,223,.05) 0 1px, transparent 1px 26px),
+      repeating-linear-gradient(90deg, rgba(255,211,223,.05) 0 1px, transparent 1px 26px),
+      #201424;
+    transition:opacity .6s ease;
+  }
+  body.is-revealed .photo-wait{opacity:0;pointer-events:none}
+  .photo-wait .bud{width:56px;height:56px;opacity:.85;animation:sway 2.6s ease-in-out infinite;transform-origin:50% 90%}
+  .scan{
+    position:absolute;left:0;right:0;height:64px;top:-70px;pointer-events:none;
+    background:linear-gradient(180deg,transparent,rgba(255,157,180,.35),rgba(255,211,223,.8),transparent);
+    opacity:0;
+  }
+  body.is-revealed .scan{animation:scan 1.35s cubic-bezier(.65,0,.2,1) forwards}
+  @keyframes scan{0%{top:-70px;opacity:1}100%{top:105%;opacity:0}}
+  .frame-lily{position:absolute;z-index:3;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+  .frame-lily.a{width:104px;height:104px;left:-30px;bottom:64px;transform:rotate(-16deg) scale(0)}
+  .frame-lily.b{width:76px;height:76px;right:-20px;bottom:118px;transform:rotate(20deg) scale(0)}
+  body.is-revealed .frame-lily.a{animation:bloomIn .9s .85s cubic-bezier(.2,1.6,.4,1) forwards, sway 4.5s 1.8s ease-in-out infinite}
+  body.is-revealed .frame-lily.b{animation:bloomIn .9s 1.05s cubic-bezier(.2,1.6,.4,1) forwards, sway 5.2s 2s ease-in-out infinite reverse}
+  @keyframes bloomIn{to{transform:rotate(var(--rot,-16deg)) scale(1)}}
+  .frame-lily.a{--rot:-16deg}.frame-lily.b{--rot:20deg}
+  @keyframes sway{0%,100%{rotate:-3deg}50%{rotate:3.5deg}}
+  .photo-card figcaption{text-align:center;margin-top:20px;opacity:0;transform:translateY(14px);transition:opacity .8s ease .7s, transform .8s ease .7s}
+  body.is-revealed .photo-card figcaption{opacity:1;transform:none}
+  .her-name{font-family:"Playfair Display",serif;font-weight:800;font-size:clamp(26px,3.6vw,36px);line-height:1.12}
+  .her-name .nowrin{color:var(--rose);font-style:italic}
+  .her-sub{
+    margin-top:6px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:2.2px;
+    color:var(--mint);text-transform:uppercase;
+  }
+  .tap-hint{margin-top:7px;font-size:13.5px;color:var(--muted)}
+  .float-heart{position:absolute;z-index:5;pointer-events:none;width:22px;height:22px;animation:heartUp 1.5s ease-out forwards}
+  @keyframes heartUp{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0deg)}
+    18%{opacity:1}
+    100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),-190px) scale(1.15) rotate(var(--rr,12deg))}
+  }
+
+  /* ---------- note ---------- */
+  .note-sec{margin:74px auto 0;max-width:760px}
+  .sec-tag{
+    font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mint);
+    letter-spacing:1.5px;margin:0 0 14px;
+  }
+  .sec-tag::before{content:"// "}
+  .note{
+    position:relative;background:var(--paper);color:var(--paper-ink);
+    border-radius:6px 22px 22px 22px;padding:38px 40px 32px;
+    transform:rotate(-1.1deg) translateY(34px);opacity:0;
+    box-shadow:0 34px 64px -26px rgba(0,0,0,.8);
+    background-image:repeating-linear-gradient(0deg, transparent 0 31px, rgba(190,120,130,.16) 31px 32px);
+    transition:opacity .9s ease, transform .9s cubic-bezier(.2,.9,.3,1.15);
+  }
+  body.is-noted .note{opacity:1;transform:rotate(-1.1deg)}
+  .note::before{
+    content:"";position:absolute;top:-14px;left:50%;width:128px;height:30px;
+    transform:translateX(-50%) rotate(2deg);
+    background:rgba(255,200,107,.55);border-left:1px dashed rgba(160,110,40,.35);border-right:1px dashed rgba(160,110,40,.35);
+  }
+  .note h2{
+    margin:0 0 10px;font-family:"Caveat",cursive;font-size:clamp(32px,5vw,42px);
+    color:#c2435c;line-height:1.1;
+  }
+  .note p{margin:0 0 14px;font-size:clamp(16.5px,2.2vw,18.5px);line-height:1.72}
+  .note p b{color:#c2435c}
+  .note .code-bit{font-family:"JetBrains Mono",monospace;font-size:.86em;background:rgba(194,67,92,.1);padding:1px 7px;border-radius:6px;color:#a03550}
+  .note .sign{font-family:"Caveat",cursive;font-size:27px;color:#8a5a63;margin:18px 0 0;text-align:right}
+  .note-lily{position:absolute;width:96px;height:96px;right:-26px;top:-34px;transform:rotate(18deg);filter:drop-shadow(0 8px 12px rgba(90,40,50,.3))}
+
+  /* ---------- fuler film (ashol video) ---------- */
+  .film-sec{margin:84px auto 0}
+  .film-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 28px;justify-content:space-between}
+  .film-head h2{margin:0;font-family:"Playfair Display",serif;font-size:clamp(27px,4vw,40px);font-weight:800;line-height:1.12}
+  .film-head h2 em{color:var(--rose)}
+  .film-head p{margin:9px 0 0;color:var(--muted);font-size:15.5px;max-width:560px;line-height:1.6}
+  .film-grid{
+    margin-top:24px;display:grid;gap:16px;
+    grid-template-columns:repeat(12,1fr);grid-auto-rows:98px;
+  }
+  .film-frame{
+    margin:0;position:relative;overflow:hidden;border-radius:24px;isolation:isolate;
+    border:1px solid rgba(255,211,223,.2);background:#211726;
+    box-shadow:0 30px 58px -28px rgba(0,0,0,.85);
+  }
+  .film-frame.f-lily{grid-column:1/8;grid-row:span 4}
+  .film-frame.f-rose{grid-column:8/13;grid-row:span 4}
+  .film-frame.f-peony{grid-column:1/5;grid-row:span 3}
+  .film-frame.f-field{grid-column:5/9;grid-row:span 3}
+  .film-frame.f-close{grid-column:9/13;grid-row:span 3}
+  .film-frame video,.film-frame .film-poster{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform 1.4s cubic-bezier(.2,.7,.2,1), opacity .7s ease;
+  }
+  /* poster chobi ta shobshomoy niche thake — video shotti cholle tobei upore ashe,
+     tai video load na holeo faka kalo box kokhono dekhabe na */
+  .film-frame video{opacity:0}
+  .film-frame video.is-playing{opacity:1}
+  .film-frame:hover video,.film-frame:hover .film-poster{transform:scale(1.04)}
+  .film-frame::after{
+    content:"";position:absolute;inset:auto 0 0;height:58%;z-index:1;pointer-events:none;
+    background:linear-gradient(180deg,transparent,rgba(12,7,16,.82));
+  }
+  .film-frame figcaption{position:absolute;z-index:2;left:19px;right:19px;bottom:16px}
+  .film-frame figcaption small{
+    display:block;font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;
+    letter-spacing:2px;color:var(--mint);margin-bottom:4px;
+  }
+  .film-frame figcaption strong{
+    font-family:"Playfair Display",serif;font-size:19px;line-height:1.2;font-weight:800;
+    text-shadow:0 2px 14px rgba(0,0,0,.6);
+  }
+  .film-frame.f-lily figcaption strong{font-size:clamp(22px,3vw,29px)}
+  .live-dot{
+    position:absolute;z-index:2;top:15px;left:15px;display:inline-flex;align-items:center;gap:7px;
+    font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:1.6px;
+    color:#ffe7ee;background:rgba(16,10,20,.55);border:1px solid rgba(255,211,223,.28);
+    border-radius:999px;padding:5px 10px;backdrop-filter:blur(6px);
+  }
+  .live-dot i{width:7px;height:7px;border-radius:50%;background:var(--coral);animation:pulse 1.6s infinite}
+  .film-credits{margin:16px 2px 0;font-size:12px;line-height:1.7;color:#8d7a97}
+  .film-credits a{color:#b9a5b6;text-underline-offset:2px}
+  .film-credits a:hover{color:var(--rose)}
+
+  /* ---------- pond ---------- */
+  .pond-sec{margin:78px auto 0}
+  .pond-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;margin-bottom:16px}
+  .pond-head h2{margin:0;font-family:"Playfair Display",serif;font-size:clamp(25px,3.6vw,36px);font-weight:800}
+  .pond-head h2 em{color:var(--rose)}
+  .pond-head p{margin:0;color:var(--muted);font-size:15.5px}
+  .pond{
+    position:relative;height:360px;border-radius:26px;overflow:hidden;
+    border:1px solid rgba(127,231,196,.22);
+    background:
+      radial-gradient(rgba(255,255,255,.75) 1px, transparent 1.6px) 12px 8px/92px 74px,
+      radial-gradient(rgba(255,211,223,.6) 1px, transparent 1.6px) 58px 34px/130px 96px,
+      linear-gradient(180deg,#1b1633 0%,#23204a 42%,#173a45 62%,#0f2e3a 100%);
+    box-shadow:0 34px 66px -28px rgba(0,0,0,.85);
+  }
+  .moon{
+    position:absolute;top:26px;right:44px;width:58px;height:58px;border-radius:50%;
+    background:#ffe9c9;box-shadow:0 0 34px 8px rgba(255,220,170,.4), inset -10px 4px 0 rgba(220,180,130,.45);
+  }
+  .reeds{position:absolute;bottom:96px;width:150px;height:150px;opacity:.9}
+  .reeds.l{left:-8px}.reeds.r{right:-8px;transform:scaleX(-1)}
+  .water{position:absolute;left:0;right:0;bottom:0;height:132px;background:linear-gradient(180deg,rgba(64,160,170,.5),rgba(10,44,58,.96) 34%)}
+  .waves{position:absolute;left:0;bottom:118px;width:200%;height:26px;animation:waveSlide 7s linear infinite}
+  .waves.w2{bottom:106px;opacity:.45;animation-duration:11s;animation-direction:reverse}
+  @keyframes waveSlide{to{transform:translateX(-50%)}}
+  .ripple{
+    position:absolute;border:1.5px solid rgba(190,240,235,.55);border-radius:50%;
+    width:26px;height:8px;animation:ripple 3.4s ease-out infinite;opacity:0;
+  }
+  @keyframes ripple{0%{transform:scale(.4);opacity:.8}100%{transform:scale(2.6);opacity:0}}
+  .pad{position:absolute;border-radius:50%;background:radial-gradient(ellipse at 38% 34%,#3f9a6d,#1f6b4a 70%);box-shadow:inset 0 -3px 6px rgba(0,0,0,.35)}
+  .pad::after{content:"";position:absolute;right:-2px;top:38%;border-style:solid;border-width:5px 16px 5px 0;border-color:transparent #123c46 transparent transparent}
+  .pond-lily{
+    position:absolute;transform-origin:50% 88%;transform:scale(0) rotate(var(--rot,0deg));
+    filter:drop-shadow(0 6px 8px rgba(0,0,0,.4));
+  }
+  body.is-bloomed .pond-lily{animation:bloomIn 1.1s var(--d,0s) cubic-bezier(.2,1.55,.4,1) forwards}
+  body.is-bloomed button.pond-lily svg{animation:sway 5s calc(var(--d,0s) + 1.2s) ease-in-out infinite;transform-origin:50% 88%}
+  .firefly{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe29a;box-shadow:0 0 10px 3px rgba(255,220,140,.65);opacity:0}
+  body.is-bloomed .firefly{animation:fly var(--t,7s) ease-in-out var(--d,0s) infinite}
+  @keyframes fly{
+    0%,100%{opacity:0;transform:translate(0,0)}
+    15%{opacity:1}
+    50%{opacity:.9;transform:translate(var(--fx,40px),var(--fy,-34px))}
+    85%{opacity:1}
+  }
+  .platy-track{position:absolute;left:6px;bottom:38px;width:252px;opacity:0;z-index:4;--swim-x:min(820px, calc(100vw - 330px))}
+  body.is-bloomed .platy-track{opacity:1;animation:swim 17s ease-in-out .3s infinite}
+  @keyframes swim{
+    0%{transform:translateX(0) scaleX(1)}
+    44%{transform:translateX(var(--swim-x,620px)) scaleX(1)}
+    50%{transform:translateX(var(--swim-x,620px)) scaleX(-1)}
+    94%{transform:translateX(0) scaleX(-1)}
+    100%{transform:translateX(0) scaleX(1)}
+  }
+  .platy-bob{animation:bob 1.7s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1.4deg)}}
+  .platy-track svg{display:block;width:100%;height:auto;overflow:visible}
+  .tail{transform-origin:74px 108px;animation:tailWag 1.7s ease-in-out infinite}
+  @keyframes tailWag{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(7deg)}}
+  .foot1{transform-origin:112px 132px;animation:paddle 1.7s ease-in-out infinite}
+  .foot2{transform-origin:186px 134px;animation:paddle 1.7s ease-in-out -.85s infinite}
+  @keyframes paddle{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(16deg)}}
+  .held-lily{transform-origin:196px 96px;animation:sway 3.4s ease-in-out infinite}
+  .wake{position:absolute;left:-6px;bottom:2px;width:120px;height:16px;border-radius:50%;border:2px solid rgba(190,240,235,.4);border-top-color:transparent;animation:ripple 2.2s ease-out infinite}
+
+
+  /* ---------- ful touch, bouquet, music ---------- */
+  button.pond-lily{
+    appearance:none;border:0;background:none;padding:6px;cursor:pointer;z-index:5;
+    border-radius:50%;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  }
+  button.pond-lily svg{display:block;width:100%;height:100%;filter:var(--tint,none);transition:transform .25s ease}
+  button.pond-lily:hover svg,button.pond-lily:focus-visible svg{transform:scale(1.14)}
+  button.pond-lily:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+  button.pond-lily::after{
+    content:"";position:absolute;inset:2px;border-radius:50%;pointer-events:none;
+    border:1.5px dashed rgba(255,211,223,0);transition:border-color .25s ease, background .25s ease;
+  }
+  button.pond-lily:hover::after,button.pond-lily:focus-visible::after{
+    border-color:rgba(255,211,223,.75);background:radial-gradient(rgba(255,157,180,.22),transparent 70%);
+  }
+  button.pond-lily.picked{opacity:0;pointer-events:none}
+  .pond-hint{
+    position:absolute;z-index:6;top:16px;left:16px;max-width:min(78%,420px);
+    font-size:14px;font-weight:600;line-height:1.35;color:#ffe7ee;
+    background:rgba(16,10,24,.62);border:1px solid rgba(255,211,223,.3);
+    border-radius:999px;padding:8px 15px;backdrop-filter:blur(6px);pointer-events:none;
+  }
+  .pond-hint b{color:var(--rose)}
+  .platy-track.manual{animation:none;transition:transform 1.1s cubic-bezier(.35,.05,.25,1)}
+  .carry-flower{
+    position:absolute;z-index:7;width:74px;height:74px;right:2%;top:-34px;pointer-events:none;
+    opacity:0;transform:scale(.3) rotate(-14deg);transform-origin:50% 90%;
+    transition:opacity .25s ease, transform .45s cubic-bezier(.2,1.6,.4,1);
+    filter:drop-shadow(0 8px 10px rgba(0,0,0,.45));
+  }
+  .carry-flower.show{opacity:1;transform:scale(1) rotate(6deg)}
+  .carry-flower svg{width:100%;height:100%;display:block}
+  .platy-track.celebrate .platy-bob{animation:platyJump .65s ease-in-out 4}
+  @keyframes platyJump{0%,100%{transform:translateY(0)}45%{transform:translateY(-26px) rotate(-3deg)}}
+  .fly-flower{position:fixed;z-index:80;pointer-events:none;filter:drop-shadow(0 12px 14px rgba(0,0,0,.45))}
+  .fly-flower svg{width:100%;height:100%;display:block}
+  .pond-spark{position:absolute;z-index:8;width:20px;height:20px;pointer-events:none;animation:heartUp 1.3s ease-out forwards}
+
+  .gift-stage{
+    position:relative;margin-top:18px;display:grid;gap:10px 30px;align-items:center;
+    grid-template-columns:1fr auto 1fr;
+    background:linear-gradient(160deg,rgba(255,157,180,.1),rgba(127,231,196,.05) 60%,rgba(255,255,255,.02));
+    border:1px solid rgba(255,211,223,.2);border-radius:26px;padding:26px 30px 20px;
+    box-shadow:0 30px 58px -30px rgba(0,0,0,.85);
+  }
+  .gift-neha{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
+  .gift-neha img{
+    width:148px;height:172px;object-fit:cover;object-position:50% 14%;display:block;
+    border-radius:80px 80px 16px 16px;border:1px solid rgba(255,157,180,.5);
+    outline:1px solid rgba(255,157,180,.18);outline-offset:5px;
+    box-shadow:0 22px 40px -18px rgba(0,0,0,.8);
+  }
+  .gift-neha strong{font-family:"Playfair Display",serif;font-size:22px;line-height:1.15;display:block}
+  .gift-neha strong em{color:var(--rose)}
+  .gift-msg{margin:6px 0 0;color:var(--muted);font-size:15px;line-height:1.55;min-height:46px}
+  .bouquet{position:relative;width:320px;height:330px;margin:0 auto}
+  .bouquet .wrap-svg{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+  .bouquet .stems-svg{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+  .slot{position:absolute;z-index:3;transform:translate(-50%,-50%) rotate(var(--r,0deg));pointer-events:none}
+  .slot svg{width:100%;height:100%;display:block;opacity:.14;filter:grayscale(1) brightness(1.7)}
+  .slot.filled svg{opacity:1;filter:var(--tint,none) drop-shadow(0 8px 9px rgba(0,0,0,.4))}
+  .slot.just-filled{animation:slotPop .7s cubic-bezier(.2,1.7,.4,1)}
+  @keyframes slotPop{0%{transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(.3)}100%{transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(1)}}
+  .gift-side{min-width:0}
+  .gift-count{margin:0;font-family:"JetBrains Mono",monospace;font-size:14px;letter-spacing:1.4px;color:var(--mint)}
+  .gift-count b{display:block;font-family:"Playfair Display",serif;font-size:46px;letter-spacing:0;color:var(--text);line-height:1.05}
+  .gift-need{margin:8px 0 0;color:var(--muted);font-size:15.5px;line-height:1.55}
+  .gift-dots{display:flex;gap:7px;margin:14px 0 18px}
+  .gift-dots i{width:13px;height:13px;border-radius:50%;border:1.5px dashed rgba(255,211,223,.45);transition:background .3s ease,border-color .3s ease,transform .3s ease}
+  .gift-dots i.on{background:var(--rose);border-color:var(--rose);transform:scale(1.15)}
+  .present-note{
+    grid-column:1/-1;display:none;text-align:center;max-width:640px;margin:6px auto 8px;
+  }
+  .gift-stage.presented .present-note{display:block;animation:noteIn 1s cubic-bezier(.2,.9,.3,1.1)}
+  @keyframes noteIn{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+  .present-note h3{margin:0 0 6px;font-family:"Caveat",cursive;font-size:clamp(32px,5vw,44px);color:var(--rose);line-height:1.1}
+  .present-note p{margin:0;color:var(--pink);font-size:16.5px;line-height:1.65}
+  .gift-stage.presented .bouquet{animation:presentLift 1.4s cubic-bezier(.2,1.3,.35,1) forwards}
+  @keyframes presentLift{
+    0%{transform:none}
+    55%{transform:translateY(-20px) scale(1.09) rotate(-2deg)}
+    100%{transform:translateY(-8px) scale(1.06)}
+  }
+  .gift-stage.presented{border-color:rgba(255,157,180,.55);box-shadow:0 30px 70px -26px rgba(255,122,107,.45)}
+  .music-credit{margin:12px 2px 0;font-size:12px;color:#8d7a97;line-height:1.6}
+
+  .music-btn{
+    position:fixed;z-index:60;right:16px;cursor:pointer;
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    display:inline-flex;align-items:center;gap:9px;min-height:48px;
+    font-family:"Hind Siliguri",sans-serif;font-size:15px;font-weight:700;color:#2b0f14;
+    background:var(--rose);border:1px solid rgba(255,211,223,.7);border-radius:999px;padding:10px 18px;
+    box-shadow:0 16px 34px -12px rgba(0,0,0,.75);-webkit-tap-highlight-color:transparent;
+  }
+  .music-btn:active{transform:scale(.95)}
+  .music-btn .bars{display:inline-flex;gap:2.5px;align-items:flex-end;height:16px}
+  .music-btn .bars i{width:3.5px;height:6px;border-radius:2px;background:#2b0f14}
+  .music-btn.playing .bars i{animation:barDance .9s ease-in-out infinite}
+  .music-btn.playing .bars i:nth-child(2){animation-delay:.18s}
+  .music-btn.playing .bars i:nth-child(3){animation-delay:.36s}
+  .music-btn.playing .bars i:nth-child(4){animation-delay:.1s}
+  @keyframes barDance{0%,100%{height:6px}50%{height:16px}}
+
+
+  /* ---------- intro: dark screen, choto choto 2 ta cute biral ---------- */
+  body.intro-on{overflow:hidden}
+  .intro{
+    position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    background:
+      radial-gradient(rgba(255,255,255,.7) 1px, transparent 1.6px) 14px 10px/110px 90px,
+      radial-gradient(rgba(255,211,223,.55) 1px, transparent 1.6px) 64px 44px/150px 120px,
+      radial-gradient(ellipse 74% 50% at 50% 66%, #261b36 0%, transparent 72%),
+      #0c0913;
+    transition:opacity .8s ease, visibility .8s;
+  }
+  .intro.done{opacity:0;visibility:hidden;pointer-events:none}
+  .intro.resetting *{transition:none !important;animation:none !important}
+  .intro-stage{width:min(780px,98vw,calc((100dvh - 118px) * 1.25))}
+  .intro-stage svg{display:block;width:100%;height:auto;overflow:hidden}
+  .intro .tb,.intro .in-bubble,.intro .in-heart,.intro .in-spark,.intro .in-spot{transform-box:fill-box}
+
+  /* raat-er pond-para, chaand, lily — meye biral-er sathei aste aste ashe */
+  .intro .in-scene{opacity:0;transition:opacity 1.5s ease}
+  .intro.s-girl .in-scene{opacity:1}
+  .intro .in-spot{transform-origin:50% 62%;transition:transform 1.4s ease, opacity 1.4s ease;opacity:.75}
+  .intro.s-smile .in-spot{transform:scale(1.22);opacity:1}
+  .intro .in-fly{opacity:0}
+  .intro.s-girl .in-fly{animation:inTwinkle 3.4s ease-in-out var(--d,0s) infinite}
+  @keyframes inTwinkle{0%,100%{opacity:.08}50%{opacity:.95}}
+
+  /* ----- meye biral: prothome eka, mon kharap, chokhe pani ----- */
+  .intro .girl-move{
+    opacity:0;transform:translate(-80px,32px);
+    transition:opacity 1.05s ease, transform 1.15s cubic-bezier(.2,.8,.3,1);
+  }
+  .intro.s-girl .girl-move{opacity:1;transform:translate(-80px,0)}
+  .intro.s-enter .girl-move{transform:translate(0,0);transition:transform 1.9s cubic-bezier(.4,.05,.3,1) .3s, opacity .6s ease}
+  .intro.s-hug .girl-move{transform:translate(-13px,0);transition:transform .85s cubic-bezier(.2,1.2,.35,1)}
+  .intro .girl-bob{transform-origin:50% 100%;animation:inSniffle 3.1s ease-in-out infinite}
+  @keyframes inSniffle{
+    0%,100%{transform:translateY(0)}
+    38%{transform:translateY(3px)}
+    46%{transform:translateY(6px)}
+    54%{transform:translateY(3px)}
+    62%{transform:translateY(6px)}
+    74%{transform:translateY(2px)}
+  }
+  .intro.s-smile .girl-bob{animation:inHappyBounce .62s ease-in-out 4}
+  @keyframes inHappyBounce{0%,100%{transform:translateY(0)}42%{transform:translateY(-13px)}}
+  .intro .girl-head{
+    transform-origin:50% 88%;transform:translateY(10px) rotate(-3.5deg);
+    transition:transform .8s cubic-bezier(.3,.05,.3,1);
+  }
+  .intro.s-ask .girl-head{transform:translateY(3px) rotate(-1deg)}
+  .intro.s-comfort .girl-head{transform:translateY(5px) rotate(-4.5deg)}
+  .intro.s-hug .girl-head{transform:translateY(1px) rotate(-8deg);transition:transform .85s cubic-bezier(.2,1.25,.35,1)}
+  .intro .girl-tail{transform-origin:4% 96%;animation:inTailSlow 4.4s ease-in-out infinite}
+  @keyframes inTailSlow{0%,100%{transform:rotate(0deg)}50%{transform:rotate(3.5deg)}}
+  .intro.s-smile .girl-tail{animation-duration:1.1s}
+  .intro .girl-face-sad,.intro .girl-face-happy{transition:opacity .38s ease}
+  .intro .girl-face-happy{opacity:0}
+  .intro.s-smile .girl-face-sad{opacity:0}
+  .intro.s-smile .girl-face-happy{opacity:1}
+  .intro .girl-tears{transition:opacity .65s ease 1.05s}
+  .intro.s-comfort .girl-tears{opacity:0}
+  .intro .in-tear-fall{opacity:0}
+  .intro.s-girl .in-tear-fall{animation:inTearFall 2.7s ease-in 1.15s infinite}
+  @keyframes inTearFall{
+    0%{opacity:0;transform:translateY(0) scale(.65)}
+    14%{opacity:1;transform:translateY(4px) scale(1)}
+    52%{opacity:1;transform:translateY(40px) scale(1)}
+    68%,100%{opacity:0;transform:translateY(56px) scale(.85)}
+  }
+  .intro .in-bow{transform-origin:50% 90%}
+  .intro.s-smile .in-bow{animation:inBowWiggle .62s ease-in-out 4}
+  @keyframes inBowWiggle{0%,100%{transform:rotate(0deg)}35%{transform:rotate(-9deg)}70%{transform:rotate(7deg)}}
+
+  /* ----- chele biral: aste aste hete ashe, jiggges kore, pani muche hug kore ----- */
+  .intro .boy-move{transform:translateX(-372px);transition:transform .8s ease}
+  .intro.s-enter .boy-move{transform:translateX(0);transition:transform 2.15s cubic-bezier(.42,.04,.32,1)}
+  .intro.s-comfort .boy-move{transform:translateX(17px);transition:transform .75s cubic-bezier(.3,.05,.3,1)}
+  .intro.s-hug .boy-move{transform:translateX(35px);transition:transform .85s cubic-bezier(.2,1.2,.35,1)}
+  .intro .boy-bob{transform-origin:50% 100%;animation:inBreathe 3.4s ease-in-out infinite}
+  @keyframes inBreathe{0%,100%{transform:translateY(0)}50%{transform:translateY(3.5px)}}
+  .intro.s-enter .boy-bob{animation:inWaddle .48s ease-in-out infinite}
+  @keyframes inWaddle{
+    0%,100%{transform:translateY(0) rotate(-2.6deg)}
+    25%{transform:translateY(-10px) rotate(0deg)}
+    50%{transform:translateY(0) rotate(2.6deg)}
+    75%{transform:translateY(-10px) rotate(0deg)}
+  }
+  .intro.s-ask .boy-bob{animation:inBreathe 3.4s ease-in-out infinite}
+  .intro.s-smile .boy-bob{animation:inHappyBounce .62s ease-in-out .12s 4}
+  .intro .in-foot{transform-origin:50% 100%}
+  .intro.s-enter .foot-l{animation:inStep .48s ease-in-out infinite}
+  .intro.s-enter .foot-r{animation:inStep .48s ease-in-out -.24s infinite}
+  @keyframes inStep{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+  .intro.s-ask .in-foot{animation:none}
+  .intro .boy-head{
+    transform-origin:50% 88%;transform:rotate(2deg);
+    transition:transform .8s cubic-bezier(.3,.05,.3,1);
+  }
+  .intro.s-ask .boy-head{transform:translateY(3px) rotate(6.5deg)}
+  .intro.s-comfort .boy-head{transform:translateY(2px) rotate(7.5deg)}
+  .intro.s-hug .boy-head{transform:translateY(0) rotate(9deg);transition:transform .85s cubic-bezier(.2,1.25,.35,1)}
+  .intro .boy-tail{transform-origin:96% 98%;animation:inTailWag 2.7s ease-in-out infinite}
+  @keyframes inTailWag{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(6deg)}}
+  .intro.s-smile .boy-tail{animation-duration:1s}
+  .intro .scarf-tail{transform-origin:50% 4%}
+  .intro.s-enter .scarf-tail{animation:inScarf .48s ease-in-out infinite}
+  @keyframes inScarf{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(8deg)}}
+  .intro.s-ask .scarf-tail{animation:inScarf 3.4s ease-in-out infinite}
+  .intro .boy-brows{opacity:0;transition:opacity .4s ease}
+  .intro.s-ask .boy-brows{opacity:1}
+  .intro.s-hug .boy-brows{opacity:0}
+  .intro .mouth-o{opacity:0;transition:opacity .25s ease}
+  .intro .mouth-smile{transition:opacity .25s ease}
+  .intro.s-ask .mouth-o{opacity:1}
+  .intro.s-ask .mouth-smile{opacity:0}
+  .intro.s-comfort .mouth-o{opacity:0}
+  .intro.s-comfort .mouth-smile{opacity:1}
+
+  /* paw diye chokher pani mocha, tarpor hug-er haat */
+  .intro .boy-arm-normal{transition:opacity .3s ease .35s}
+  .intro.s-comfort .boy-arm-normal{opacity:0}
+  .intro .wipe-arm{
+    opacity:0;transform-origin:5% 86%;transform:rotate(16deg) scale(.5);
+    transition:opacity .3s ease, transform .5s ease;
+  }
+  .intro.s-comfort .wipe-arm{
+    opacity:1;transform:rotate(0deg) scale(1);
+    transition:opacity .3s ease .4s, transform .55s cubic-bezier(.2,1.35,.4,1) .4s;
+    animation:inWipe .98s ease-in-out .95s;
+  }
+  @keyframes inWipe{
+    0%,100%{transform:rotate(0deg)}
+    22%{transform:rotate(-7.5deg)}
+    48%{transform:rotate(6deg)}
+    72%{transform:rotate(-5.5deg)}
+  }
+  .intro.s-hug .wipe-arm{opacity:0;animation:none;transition:opacity .25s ease}
+  .intro .hug-arm{
+    opacity:0;transform-origin:4% 30%;transform:rotate(13deg) scale(.55);
+    transition:opacity .3s ease, transform .5s ease;
+  }
+  .intro.s-hug .hug-arm{
+    opacity:1;transform:rotate(0deg) scale(1);
+    transition:opacity .3s ease .12s, transform .65s cubic-bezier(.2,1.4,.4,1) .12s;
+  }
+
+  /* chokh pitpit, kothar bubble, heart, jhiliki */
+  .intro .in-eyes{transform-origin:50% 52%;animation:inBlink 4.8s ease-in-out infinite}
+  .intro .boy-eyes{animation-delay:-1.7s}
+  @keyframes inBlink{0%,91%,100%{transform:scaleY(1)}94.5%{transform:scaleY(.07)}}
+  .intro .in-bubble{
+    opacity:0;transform-origin:63% 100%;transform:translateY(14px) scale(.5) rotate(-4deg);
+    transition:opacity .35s ease, transform .6s cubic-bezier(.2,1.65,.4,1);
+    filter:drop-shadow(0 16px 22px rgba(0,0,0,.45));
+  }
+  .intro.s-ask .in-bubble{opacity:1;transform:translateY(0) scale(1) rotate(0deg)}
+  .intro.s-final .in-bubble{opacity:0;transform:translateY(-14px) scale(.92);transition:opacity .6s ease, transform .6s ease}
+  .intro .in-bubble.pop{animation:inBubblePop .52s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes inBubblePop{0%{transform:scale(.84) rotate(-2deg)}55%{transform:scale(1.07) rotate(1deg)}100%{transform:scale(1)}}
+  .intro .in-bubble-label{
+    font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;
+    letter-spacing:3.4px;fill:#c2435c;
+  }
+  .intro .in-bubble-text{
+    font-family:"Caveat",cursive;font-size:46px;font-weight:700;fill:#43262e;
+  }
+  .intro .in-heart{opacity:0;transform-origin:50% 50%}
+  .intro.s-hug .in-heart{animation:inHeartFloat 2.5s ease-out var(--d,0s) forwards}
+  @keyframes inHeartFloat{
+    0%{opacity:0;transform:translate(0,20px) scale(.35) rotate(-9deg)}
+    16%{opacity:1}
+    72%{opacity:1}
+    100%{opacity:0;transform:translate(var(--x,0px),-104px) scale(1.3) rotate(11deg)}
+  }
+  .intro .in-spark{opacity:0;transform-origin:50% 50%}
+  .intro.s-smile .in-spark{animation:inSparkPop 1.5s ease-out var(--d,0s) forwards}
+  @keyframes inSparkPop{
+    0%{opacity:0;transform:scale(.2) rotate(0deg)}
+    30%{opacity:1;transform:scale(1.15) rotate(40deg)}
+    100%{opacity:0;transform:scale(.5) rotate(95deg) translateY(-16px)}
+  }
+
+  .intro-sub{
+    margin:4px 16px 0;min-height:21px;text-align:center;
+    font-family:"JetBrains Mono",monospace;font-weight:600;
+    font-size:clamp(10.5px,2.9vw,12.5px);letter-spacing:1.1px;color:#c9aec4;
+    opacity:0;transition:opacity .22s ease;
+  }
+  .intro-progress{
+    width:min(240px,58vw);height:4px;border-radius:99px;margin-top:13px;
+    background:rgba(255,211,223,.15);overflow:hidden;
+  }
+  .intro-progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--rose),var(--gold),var(--mint))}
+  .intro.playing .intro-progress i{animation:inBar 10.4s linear forwards}
+  @keyframes inBar{to{width:100%}}
+  .intro-skip{
+    position:absolute;right:18px;cursor:pointer;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    font-family:"Hind Siliguri",sans-serif;font-size:15px;font-weight:600;color:var(--pink);
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,211,223,.35);
+    border-radius:999px;padding:10px 20px;min-height:46px;-webkit-tap-highlight-color:transparent;
+  }
+  .intro-skip:hover{background:rgba(255,157,180,.16)}
+  .intro-skip:active{transform:scale(.95)}
+
+  footer{
+    margin:66px auto 0;padding:26px 0 34px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;
+  }
+  footer .out{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);line-height:1.8}
+  footer .out b{color:var(--mint);font-weight:600}
+  footer .out .rose{color:var(--rose)}
+
+  .petal-layer{position:fixed;top:0;left:0;width:100%;max-width:100vw;height:100%;pointer-events:none;z-index:210;overflow:hidden;contain:strict}
+  .petal{
+    position:absolute;top:-40px;width:17px;height:24px;
+    background:linear-gradient(160deg,#fff5f7,#ffb9cb 70%,#ff8fab);
+    border-radius:90% 4px 90% 4px;opacity:0;
+    animation:fall var(--t,6s) linear var(--d,0s) forwards;
+  }
+  @keyframes fall{
+    0%{opacity:0;transform:translate(0,0) rotate(0deg)}
+    8%{opacity:.95}
+    50%{transform:translate(var(--sw,60px),52vh) rotate(220deg)}
+    100%{opacity:.15;transform:translate(calc(var(--sw,60px) * -.4),108vh) rotate(460deg)}
+  }
+
+  @media (max-width:820px){
+    .wrap{padding:18px 16px 6px}
+    .hero{grid-template-columns:1fr;grid-template-areas:"code" "photo" "controls";gap:22px}
+    .hello{font-size:22px;margin-top:2px}
+    h1{font-size:27px;margin-bottom:12px}
+    .code{min-height:0;padding:11px 13px 4px;line-height:1.66;font-size:11.5px}
+    .console{padding:9px 13px 11px;min-height:40px}
+    .photo-card{width:min(100%,380px)}
+    .photo-frame{aspect-ratio:4/4.35;border-radius:180px 180px 20px 20px}
+    .frame-lily.a{width:84px;height:84px;left:-2px;bottom:58px}
+    .frame-lily.b{width:62px;height:62px;right:2px;bottom:104px}
+    .controls{justify-content:center}
+    .note-sec{margin-top:56px}
+    .note{padding:32px 24px 26px}
+    .note-lily{width:74px;height:74px;right:8px;top:-28px}
+    .ambient{height:720px}
+    .ambient video,.ambient .ambient-poster{object-position:58% 34%}
+    .ambient .ambient-poster,.ambient video.is-playing{opacity:.38}
+    .film-sec{margin-top:60px}
+    .film-head{align-items:flex-start}
+    .film-grid{display:grid;grid-template-columns:1fr;grid-auto-rows:auto;gap:14px}
+    .film-frame{grid-column:1/-1 !important;grid-row:auto !important;aspect-ratio:16/10;border-radius:20px}
+    .film-frame.f-lily{aspect-ratio:4/3}
+    .film-frame figcaption strong{font-size:18px}
+    .pond-sec{margin-top:58px}
+    .pond{height:300px}
+    .platy-track{width:196px;bottom:34px;--swim-x:calc(100vw - 248px)}
+    .moon{right:24px;width:46px;height:46px}
+    footer{justify-content:center;text-align:center}
+
+    .pond-hint{font-size:12.5px;top:12px;left:12px;padding:7px 12px;max-width:74%}
+    .gift-stage{grid-template-columns:1fr;padding:22px 18px 18px;gap:6px;text-align:center}
+    .gift-neha{align-items:center;text-align:center}
+    .gift-neha img{width:124px;height:144px}
+    .gift-msg{min-height:0}
+    .bouquet{width:min(320px,100%);height:auto;aspect-ratio:320/330}
+    .gift-side{display:flex;flex-direction:column;align-items:center}
+    .gift-count b{font-size:38px}
+    .carry-flower{width:60px;height:60px;top:-26px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body class="intro-on">
+
+<!-- lily + heart artwork, reused everywhere -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="petalG" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff8fab"/><stop offset=".45" stop-color="#ffc9d6"/><stop offset="1" stop-color="#fff7f9"/>
+    </linearGradient>
+    <linearGradient id="petalG2" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#f2718c"/><stop offset=".5" stop-color="#ffaec2"/><stop offset="1" stop-color="#ffe3ea"/>
+    </linearGradient>
+    <symbol id="lily" viewBox="0 0 140 140">
+      <g>
+        <path d="M70 96 C56 66 54 34 70 8 C86 34 84 66 70 96Z" fill="url(#petalG2)" transform="rotate(-64 70 96)"/>
+        <path d="M70 96 C56 66 54 34 70 8 C86 34 84 66 70 96Z" fill="url(#petalG2)" transform="rotate(64 70 96)"/>
+        <path d="M70 96 C55 64 53 30 70 4 C87 30 85 64 70 96Z" fill="url(#petalG)" transform="rotate(-33 70 96)"/>
+        <path d="M70 96 C55 64 53 30 70 4 C87 30 85 64 70 96Z" fill="url(#petalG)" transform="rotate(33 70 96)"/>
+        <path d="M70 98 C54 64 52 28 70 2 C88 28 86 64 70 98Z" fill="url(#petalG)"/>
+        <path d="M70 94 C66 66 66 38 70 14 C74 38 74 66 70 94Z" fill="#ff9db4" opacity=".55"/>
+        <path d="M70 94 C66 66 66 38 70 14 C74 38 74 66 70 94Z" fill="#ff9db4" opacity=".4" transform="rotate(-33 70 96)"/>
+        <path d="M70 94 C66 66 66 38 70 14 C74 38 74 66 70 94Z" fill="#ff9db4" opacity=".4" transform="rotate(33 70 96)"/>
+        <g stroke="#e8a33d" stroke-width="2.4" stroke-linecap="round" fill="none">
+          <path d="M70 96 C64 82 56 74 48 70"/><path d="M70 96 C68 80 64 70 60 63"/>
+          <path d="M70 96 L70 60"/>
+          <path d="M70 96 C72 80 76 70 80 63"/><path d="M70 96 C76 82 84 74 92 70"/>
+        </g>
+        <g fill="#c96a1e">
+          <ellipse cx="47" cy="69" rx="5" ry="3.2" transform="rotate(-35 47 69)"/>
+          <ellipse cx="59" cy="61" rx="5" ry="3.2" transform="rotate(-18 59 61)"/>
+          <ellipse cx="70" cy="57" rx="5" ry="3.2"/>
+          <ellipse cx="81" cy="61" rx="5" ry="3.2" transform="rotate(18 81 61)"/>
+          <ellipse cx="93" cy="69" rx="5" ry="3.2" transform="rotate(35 93 69)"/>
+        </g>
+        <path d="M58 100 C62 112 78 112 82 100 C76 106 64 106 58 100Z" fill="#2e7d57"/>
+      </g>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 24 24">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35Z"/>
+    </symbol>
+    <symbol id="platyArt" viewBox="0 0 290 175">
+            <!-- flat beaver tail -->
+            <g class="tail">
+              <path d="M78 96 C46 78 14 80 4 96 C-2 108 6 124 30 128 C54 132 74 122 82 110Z" fill="#5d4034"/>
+              <g stroke="#4a3128" stroke-width="2" fill="none" opacity=".8">
+                <path d="M16 92 C30 102 34 114 32 126"/><path d="M36 88 C48 98 52 110 50 128"/><path d="M58 90 C66 100 68 112 66 124"/>
+                <path d="M6 106 C30 100 58 100 80 106"/>
+              </g>
+            </g>
+            <!-- back foot -->
+            <g class="foot1">
+              <path d="M112 128 C100 140 92 150 96 158 C104 154 108 158 112 162 C116 156 122 158 128 160 C128 148 122 136 118 128Z" fill="#c97e4e"/>
+            </g>
+            <!-- body -->
+            <ellipse cx="138" cy="104" rx="78" ry="40" fill="#8a5a3b"/>
+            <ellipse cx="146" cy="118" rx="60" ry="26" fill="#a9744f"/>
+            <path d="M74 88 C96 66 150 60 188 76 C150 70 104 74 74 88Z" fill="#9c6a45"/>
+            <g stroke="#75502f" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".65">
+              <path d="M96 84 q6 6 4 14"/><path d="M122 78 q6 6 4 14"/><path d="M148 78 q6 6 4 13"/>
+            </g>
+            <!-- front foot -->
+            <g class="foot2">
+              <path d="M186 130 C176 142 170 152 174 160 C182 156 186 160 190 164 C194 158 200 160 206 162 C206 150 200 138 194 130Z" fill="#d68c55"/>
+            </g>
+            <!-- head -->
+            <circle cx="206" cy="86" r="37" fill="#8a5a3b"/>
+            <path d="M186 56 C182 44 188 36 196 32 C194 40 196 44 200 40 C206 34 214 36 216 42 C208 44 204 50 206 56Z" fill="#75502f"/>
+            <ellipse cx="216" cy="104" rx="24" ry="16" fill="#a9744f"/>
+            <!-- bill -->
+            <path d="M228 84 C250 76 278 80 284 90 C288 98 282 108 262 111 C242 114 226 108 222 99 C219 92 221 87 228 84Z" fill="#5b4a56"/>
+            <path d="M226 98 C246 104 268 104 284 96" stroke="#463842" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <ellipse cx="268" cy="88" rx="3.4" ry="2.4" fill="#3c2f38"/>
+            <ellipse cx="256" cy="86" rx="3" ry="2.1" fill="#3c2f38"/>
+            <!-- eye + blush -->
+            <circle cx="212" cy="82" r="6.4" fill="#241419"/>
+            <circle cx="214.5" cy="79.5" r="2.3" fill="#fff"/>
+            <path d="M200 70 q10 -6 20 -2" stroke="#5d3d24" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <ellipse cx="196" cy="98" rx="9" ry="5.5" fill="#ff9db4" opacity=".75"/>
+                </symbol>
+    <symbol id="reeds" viewBox="0 0 150 150">
+      <g fill="none" stroke-linecap="round">
+        <path d="M30 150 C26 100 30 60 20 18" stroke="#1e5c46" stroke-width="5"/>
+        <path d="M52 150 C52 104 46 66 54 26" stroke="#27755a" stroke-width="5"/>
+        <path d="M76 150 C80 108 74 74 86 40" stroke="#1e5c46" stroke-width="4.5"/>
+        <path d="M98 150 C96 116 104 88 118 62" stroke="#27755a" stroke-width="4"/>
+        <path d="M14 150 C18 118 10 92 2 70" stroke="#27755a" stroke-width="4"/>
+        <path d="M40 150 C30 122 16 108 4 102" stroke="#2f8a66" stroke-width="4"/>
+        <path d="M66 150 C78 126 96 112 116 106" stroke="#2f8a66" stroke-width="4"/>
+      </g>
+      <ellipse cx="20" cy="16" rx="6" ry="17" fill="#6b4630" transform="rotate(-6 20 16)"/>
+      <ellipse cx="55" cy="24" rx="6" ry="16" fill="#7a5138" transform="rotate(5 55 24)"/>
+      <ellipse cx="87" cy="38" rx="5.5" ry="14" fill="#6b4630" transform="rotate(9 87 38)"/>
+    </symbol>
+  </defs>
+</svg>
+
+
+<div class="intro" id="intro" role="dialog" aria-label="Intro — mon kharap meye biral tar chokhe pani, chele biral ta aste aste eshe bolche are you sad, paw diye chokher pani muche hug korche, meye biral ta hese dilo">
+  <div class="intro-stage" aria-hidden="true">
+    <svg viewBox="0 0 700 560">
+      <defs>
+        <linearGradient id="inGirlFur" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff8ee"/><stop offset="1" stop-color="#f6e0cd"/>
+        </linearGradient>
+        <linearGradient id="inBoyFur" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffb574"/><stop offset="1" stop-color="#f08a3c"/>
+        </linearGradient>
+        <radialGradient id="inSpotG">
+          <stop offset="0" stop-color="rgba(255,183,197,.34)"/>
+          <stop offset=".62" stop-color="rgba(255,157,180,.13)"/>
+          <stop offset="1" stop-color="rgba(255,157,180,0)"/>
+        </radialGradient>
+        <radialGradient id="inMoonG">
+          <stop offset="0" stop-color="rgba(255,224,178,.4)"/>
+          <stop offset=".55" stop-color="rgba(255,220,170,.14)"/>
+          <stop offset="1" stop-color="rgba(255,220,170,0)"/>
+        </radialGradient>
+        <linearGradient id="inGroundG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1d4a45"/><stop offset="1" stop-color="#0f2a33"/>
+        </linearGradient>
+        <clipPath id="inGirlHeadClip"><ellipse cx="0" cy="-248" rx="92" ry="85"/></clipPath>
+        <symbol id="inSpark" viewBox="-16 -16 32 32">
+          <path d="M0 -16 C2 -5 5 -2 16 0 C5 2 2 5 0 16 C-2 5 -5 2 -16 0 C-5 -2 -2 -5 0 -16 Z"/>
+        </symbol>
+      </defs>
+
+      <!-- raat-er pond-para -->
+      <g class="in-scene">
+        <ellipse class="in-spot" cx="362" cy="302" rx="268" ry="236" fill="url(#inSpotG)"/>
+        <circle cx="624" cy="62" r="66" fill="url(#inMoonG)"/>
+        <circle cx="624" cy="62" r="32" fill="#ffe9c9"/>
+        <circle cx="612" cy="52" r="6" fill="#f0d3a4"/>
+        <circle cx="634" cy="74" r="4.5" fill="#f0d3a4"/>
+        <circle cx="628" cy="46" r="3" fill="#f4dcb4"/>
+        <g fill="#ffe29a">
+          <circle class="in-fly" style="--d:0s" cx="96" cy="252" r="3.4"/>
+          <circle class="in-fly" style="--d:.8s" cx="150" cy="180" r="2.8"/>
+          <circle class="in-fly" style="--d:1.6s" cx="586" cy="206" r="3.4"/>
+          <circle class="in-fly" style="--d:.4s" cx="640" cy="310" r="2.8"/>
+          <circle class="in-fly" style="--d:2.2s" cx="528" cy="140" r="2.6"/>
+          <circle class="in-fly" style="--d:1.2s" cx="64" cy="360" r="2.8"/>
+        </g>
+        <ellipse cx="350" cy="494" rx="326" ry="48" fill="url(#inGroundG)"/>
+        <ellipse cx="350" cy="480" rx="302" ry="37" fill="rgba(127,231,196,.09)"/>
+        <g fill="none" stroke="#2f8a66" stroke-width="3.4" stroke-linecap="round">
+          <path d="M66 502 C62 486 56 478 48 472"/><path d="M74 503 C74 486 78 476 84 468"/>
+          <path d="M128 518 C124 504 118 497 111 492"/><path d="M136 519 C137 504 142 496 148 490"/>
+          <path d="M576 516 C572 502 566 495 559 490"/><path d="M584 517 C585 502 590 494 596 488"/>
+          <path d="M640 500 C636 485 630 477 622 471"/><path d="M648 501 C649 485 653 476 659 469"/>
+        </g>
+        <g>
+          <circle cx="104" cy="492" r="4.5" fill="#ff9db4"/><circle cx="176" cy="524" r="4" fill="#ffc86b"/>
+          <circle cx="540" cy="526" r="4.5" fill="#ff9db4"/><circle cx="612" cy="494" r="4" fill="#ffd3df"/>
+          <circle cx="452" cy="534" r="3.6" fill="#ffc86b"/><circle cx="252" cy="536" r="3.6" fill="#ff9db4"/>
+        </g>
+        <use href="#lily" x="8" y="424" width="72" height="72"/>
+        <use href="#lily" x="622" y="434" width="62" height="62"/>
+      </g>
+
+      <!-- ============ meye biral: cream, golapi bow, collar-e ghonta ============ -->
+      <g transform="translate(458,508)">
+        <g class="girl-move">
+          <ellipse cx="4" cy="-2" rx="116" ry="13" fill="rgba(4,2,10,.45)"/>
+          <g class="girl-bob tb">
+            <g class="girl-tail tb">
+              <path d="M56 -34 C112 -26 140 -62 128 -114" fill="none" stroke="#f3ddcb" stroke-width="37" stroke-linecap="round"/>
+              <path d="M138 -76 C136 -94 132 -106 128 -114" fill="none" stroke="#ffb98f" stroke-width="37" stroke-linecap="round"/>
+              <path d="M104 -30 L96 -58" stroke="#e6c3a8" stroke-width="8" stroke-linecap="round"/>
+            </g>
+            <path d="M0 -198 C-56 -198 -84 -152 -86 -94 C-88 -40 -64 -6 -32 -2 L32 -2 C64 -6 88 -40 86 -94 C84 -152 56 -198 0 -198 Z" fill="url(#inGirlFur)"/>
+            <ellipse cx="62" cy="-56" rx="21" ry="32" fill="#ffd2b8" opacity=".85"/>
+            <ellipse cx="0" cy="-80" rx="47" ry="66" fill="#fffaf2"/>
+            <g>
+              <ellipse cx="-54" cy="-13" rx="37" ry="18" fill="#f9e8da"/>
+              <ellipse cx="54" cy="-13" rx="37" ry="18" fill="#f9e8da"/>
+              <ellipse cx="-54" cy="-11" rx="13" ry="8" fill="#ffa9bd"/>
+              <ellipse cx="54" cy="-11" rx="13" ry="8" fill="#ffa9bd"/>
+              <g fill="#ffa9bd">
+                <circle cx="-70" cy="-24" r="4.6"/><circle cx="-54" cy="-27" r="4.6"/><circle cx="-38" cy="-24" r="4.6"/>
+                <circle cx="38" cy="-24" r="4.6"/><circle cx="54" cy="-27" r="4.6"/><circle cx="70" cy="-24" r="4.6"/>
+              </g>
+            </g>
+            <path d="M-62 -160 C-78 -120 -62 -88 -24 -76" fill="none" stroke="#f3ddcb" stroke-width="31" stroke-linecap="round"/>
+            <path d="M62 -160 C78 -120 62 -88 24 -76" fill="none" stroke="#f3ddcb" stroke-width="31" stroke-linecap="round"/>
+            <ellipse cx="-18" cy="-74" rx="17" ry="13" fill="#fff3e6"/>
+            <ellipse cx="18" cy="-74" rx="17" ry="13" fill="#fff3e6"/>
+            <g stroke="#dcbda2" stroke-width="2.4" stroke-linecap="round">
+              <path d="M-24 -82 L-24 -74"/><path d="M-13 -83 L-13 -75"/>
+              <path d="M13 -83 L13 -75"/><path d="M24 -82 L24 -74"/>
+            </g>
+
+            <g class="girl-head tb">
+              <path d="M-84 -288 C-100 -334 -96 -372 -80 -388 C-54 -382 -30 -358 -20 -326 C-42 -312 -64 -300 -84 -288 Z" fill="#ffb98f"/>
+              <path d="M-76 -300 C-86 -334 -84 -360 -76 -370 C-58 -364 -42 -348 -34 -328 C-50 -318 -64 -309 -76 -300 Z" fill="#ff9db4"/>
+              <path d="M84 -288 C100 -334 96 -372 80 -388 C54 -382 30 -358 20 -326 C42 -312 64 -300 84 -288 Z" fill="#f6e0cd"/>
+              <path d="M76 -300 C86 -334 84 -360 76 -370 C58 -364 42 -348 34 -328 C50 -318 64 -309 76 -300 Z" fill="#ff9db4"/>
+              <ellipse cx="0" cy="-248" rx="92" ry="85" fill="url(#inGirlFur)"/>
+              <g clip-path="url(#inGirlHeadClip)">
+                <circle cx="-74" cy="-324" r="56" fill="#ffc7a6"/>
+                <circle cx="-34" cy="-300" r="20" fill="#ffc7a6"/>
+              </g>
+              <path d="M-13 -328 C-10 -346 0 -354 7 -352 C3 -344 7 -338 15 -334 C7 -326 -6 -324 -13 -328 Z" fill="#fff3e6"/>
+              <ellipse cx="0" cy="-202" rx="48" ry="31" fill="#fffaf2"/>
+              <g stroke="#d8b7a4" stroke-width="2.6" stroke-linecap="round">
+                <path d="M-50 -218 L-104 -228"/><path d="M-52 -207 L-102 -204"/><path d="M-50 -196 L-96 -184"/>
+                <path d="M50 -218 L104 -228"/><path d="M52 -207 L102 -204"/><path d="M50 -196 L96 -184"/>
+              </g>
+              <path d="M-9 -221 C-9 -227 9 -227 9 -221 C9 -214 4 -210 0 -208 C-4 -210 -9 -214 -9 -221 Z" fill="#f2788f"/>
+              <ellipse cx="-3" cy="-223" rx="3" ry="1.8" fill="#ffc9d6"/>
+
+              <!-- mon kharap mukh -->
+              <g class="girl-face-sad">
+                <ellipse cx="-63" cy="-210" rx="16" ry="9" fill="#ffb3c2" opacity=".5"/>
+                <ellipse cx="63" cy="-210" rx="16" ry="9" fill="#ffb3c2" opacity=".5"/>
+                <g fill="none" stroke="#a97a63" stroke-width="4.6" stroke-linecap="round">
+                  <path d="M-60 -282 Q-44 -293 -27 -295"/>
+                  <path d="M60 -282 Q44 -293 27 -295"/>
+                </g>
+                <g class="in-eyes tb">
+                  <ellipse cx="-38" cy="-246" rx="13.5" ry="18" fill="#38222e"/>
+                  <ellipse cx="38" cy="-246" rx="13.5" ry="18" fill="#38222e"/>
+                  <ellipse cx="-38" cy="-236" rx="9" ry="9" fill="#6b3a4a"/>
+                  <ellipse cx="38" cy="-236" rx="9" ry="9" fill="#6b3a4a"/>
+                  <g fill="#fff">
+                    <circle cx="-43" cy="-255" r="5.2"/><circle cx="33" cy="-255" r="5.2"/>
+                    <circle cx="-32" cy="-239" r="2.7"/><circle cx="44" cy="-239" r="2.7"/>
+                  </g>
+                </g>
+                <g fill="none" stroke="#38222e" stroke-width="4" stroke-linecap="round">
+                  <path d="M-52 -257 Q-38 -267 -24 -257"/>
+                  <path d="M24 -257 Q38 -267 52 -257"/>
+                  <path d="M-52 -258 L-61 -265"/>
+                  <path d="M52 -258 L61 -265"/>
+                </g>
+                <path d="M-11 -191 Q0 -200 11 -191" fill="none" stroke="#a05a66" stroke-width="4.2" stroke-linecap="round"/>
+                <g class="girl-tears">
+                  <ellipse cx="-38" cy="-226" rx="12.5" ry="5" fill="#bfe6ff" opacity=".92"/>
+                  <ellipse cx="38" cy="-226" rx="12.5" ry="5" fill="#bfe6ff" opacity=".92"/>
+                  <path d="M-54 -224 C-45 -208 -45 -195 -54 -190 C-63 -195 -63 -208 -54 -224 Z" fill="#a8dcff"/>
+                  <circle cx="-57" cy="-201" r="2.6" fill="#e8f7ff"/>
+                  <path d="M52 -220 C59 -207 59 -197 52 -193 C45 -197 45 -207 52 -220 Z" fill="#a8dcff"/>
+                  <circle cx="49.5" cy="-202" r="2.2" fill="#e8f7ff"/>
+                  <g class="in-tear-fall">
+                    <path d="M38 -224 C46 -209 46 -198 38 -193 C30 -198 30 -209 38 -224 Z" fill="#a8dcff"/>
+                    <circle cx="35" cy="-203" r="2.4" fill="#e8f7ff"/>
+                  </g>
+                </g>
+              </g>
+
+              <!-- hasi mukh -->
+              <g class="girl-face-happy">
+                <ellipse cx="-63" cy="-209" rx="19" ry="11" fill="#ff9db4" opacity=".8"/>
+                <ellipse cx="63" cy="-209" rx="19" ry="11" fill="#ff9db4" opacity=".8"/>
+                <g fill="none" stroke="#a97a63" stroke-width="4.4" stroke-linecap="round">
+                  <path d="M-58 -288 Q-38 -299 -20 -291"/>
+                  <path d="M20 -291 Q38 -299 58 -288"/>
+                </g>
+                <g fill="none" stroke="#38222e" stroke-width="6.4" stroke-linecap="round">
+                  <path d="M-57 -240 Q-38 -262 -19 -240"/>
+                  <path d="M19 -240 Q38 -262 57 -240"/>
+                </g>
+                <g fill="none" stroke="#38222e" stroke-width="4" stroke-linecap="round">
+                  <path d="M-57 -241 L-66 -247"/>
+                  <path d="M57 -241 L66 -247"/>
+                </g>
+                <path d="M-17 -205 Q0 -197 17 -205 Q15 -178 0 -176 Q-15 -178 -17 -205 Z" fill="#7c3547"/>
+                <ellipse cx="0" cy="-184" rx="9.5" ry="6" fill="#ff8fab"/>
+              </g>
+
+              <g transform="translate(72,-342) rotate(15)">
+                <g class="in-bow tb">
+                  <path d="M0 0 C-20 -22 -42 -24 -44 -8 C-46 10 -22 14 0 4 Z" fill="#ff7a6b"/>
+                  <path d="M0 0 C20 -22 42 -24 44 -8 C46 10 22 14 0 4 Z" fill="#ff8d7e"/>
+                  <path d="M-4 6 L-14 30 L-2 26 L4 34 L6 8 Z" fill="#f2718c"/>
+                  <circle cx="0" cy="1" r="10" fill="#c2435c"/>
+                  <circle cx="-3" cy="-2" r="3" fill="#ff9db4"/>
+                </g>
+              </g>
+              <path d="M-48 -180 C-26 -164 26 -164 48 -180" fill="none" stroke="#ff7a6b" stroke-width="13" stroke-linecap="round"/>
+              <circle cx="0" cy="-158" r="10.5" fill="#ffc86b" stroke="#e8a33d" stroke-width="2.2"/>
+              <path d="M-7 -154 L7 -154" stroke="#c97e1e" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="0" cy="-150" r="2.4" fill="#c97e1e"/>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- ============ chele biral: komola tabby, mint scarf ============ -->
+      <g transform="translate(248,508)">
+        <g class="boy-move">
+          <ellipse cx="-2" cy="-2" rx="114" ry="13" fill="rgba(4,2,10,.45)"/>
+          <g class="boy-bob tb">
+            <g class="boy-tail tb">
+              <path d="M-58 -36 C-120 -44 -144 -118 -122 -190" fill="none" stroke="#f08a3c" stroke-width="39" stroke-linecap="round"/>
+              <path d="M-134 -152 C-130 -170 -126 -182 -122 -190" fill="none" stroke="#fff0dd" stroke-width="39" stroke-linecap="round"/>
+              <g stroke="#d96f28" stroke-width="9" stroke-linecap="round">
+                <path d="M-126 -82 L-94 -66"/>
+                <path d="M-146 -122 L-112 -112"/>
+              </g>
+            </g>
+            <path d="M0 -200 C-56 -200 -84 -154 -86 -95 C-88 -40 -64 -6 -32 -2 L32 -2 C64 -6 88 -40 86 -95 C84 -154 56 -200 0 -200 Z" fill="url(#inBoyFur)"/>
+            <g fill="none" stroke="#d96f28" stroke-width="8" stroke-linecap="round">
+              <path d="M-85 -124 Q-68 -120 -60 -110"/>
+              <path d="M-83 -88 Q-68 -86 -61 -78"/>
+              <path d="M85 -124 Q68 -120 60 -110"/>
+              <path d="M83 -88 Q68 -86 61 -78"/>
+            </g>
+            <ellipse cx="0" cy="-80" rx="45" ry="65" fill="#fff0dd"/>
+            <g class="in-foot foot-l tb">
+              <ellipse cx="-48" cy="-11" rx="35" ry="16" fill="#fff0dd"/>
+              <g stroke="#dcbda2" stroke-width="2.6" stroke-linecap="round"><path d="M-58 -24 L-58 -15"/><path d="M-42 -25 L-42 -16"/></g>
+            </g>
+            <g class="in-foot foot-r tb">
+              <ellipse cx="48" cy="-11" rx="35" ry="16" fill="#fff0dd"/>
+              <g stroke="#dcbda2" stroke-width="2.6" stroke-linecap="round"><path d="M42 -25 L42 -16"/><path d="M58 -24 L58 -15"/></g>
+            </g>
+            <g class="scarf-tail tb">
+              <path d="M-38 -178 C-53 -140 -51 -104 -39 -79 L-10 -90 C-19 -124 -17 -152 -8 -176 Z" fill="#27a491"/>
+              <path d="M-46 -118 C-36 -112 -26 -110 -15 -112" fill="none" stroke="#7fe7c4" stroke-width="5" stroke-linecap="round"/>
+              <g stroke="#27a491" stroke-width="4" stroke-linecap="round">
+                <path d="M-38 -80 L-40 -66"/><path d="M-28 -84 L-28 -69"/><path d="M-17 -88 L-15 -74"/>
+              </g>
+            </g>
+            <path d="M-62 -162 C-82 -128 -80 -95 -62 -74" fill="none" stroke="#f59a4e" stroke-width="31" stroke-linecap="round"/>
+            <ellipse cx="-60" cy="-70" rx="16" ry="13" fill="#fff0dd"/>
+            <g class="boy-arm-normal">
+              <path d="M62 -162 C82 -128 80 -95 62 -74" fill="none" stroke="#f59a4e" stroke-width="31" stroke-linecap="round"/>
+              <ellipse cx="60" cy="-70" rx="16" ry="13" fill="#fff0dd"/>
+            </g>
+
+            <g class="boy-head tb">
+              <path d="M-83 -290 C-99 -336 -95 -374 -79 -390 C-53 -384 -29 -360 -19 -328 C-41 -314 -63 -302 -83 -290 Z" fill="#f08a3c"/>
+              <path d="M-75 -302 C-85 -336 -83 -362 -75 -372 C-57 -366 -41 -350 -33 -330 C-49 -320 -63 -311 -75 -302 Z" fill="#ff9db4"/>
+              <path d="M83 -290 C99 -336 95 -374 79 -390 C53 -384 29 -360 19 -328 C41 -314 63 -302 83 -290 Z" fill="#f08a3c"/>
+              <path d="M75 -302 C85 -336 83 -362 75 -372 C57 -366 41 -350 33 -330 C49 -320 63 -311 75 -302 Z" fill="#ff9db4"/>
+              <ellipse cx="0" cy="-250" rx="90" ry="84" fill="url(#inBoyFur)"/>
+              <path d="M-18 -328 C-16 -348 -8 -358 0 -362 C-2 -350 2 -344 8 -350 C16 -356 24 -352 26 -344 C18 -340 16 -334 18 -328 C6 -322 -8 -322 -18 -328 Z" fill="#f59a4e"/>
+              <g stroke="#d96f28" stroke-width="7.5" stroke-linecap="round">
+                <path d="M0 -330 L0 -305"/>
+                <path d="M-27 -326 L-21 -303"/>
+                <path d="M27 -326 L21 -303"/>
+              </g>
+              <g stroke="#d96f28" stroke-width="6.5" stroke-linecap="round">
+                <path d="M-88 -242 L-65 -236"/>
+                <path d="M-86 -217 L-65 -214"/>
+                <path d="M88 -242 L65 -236"/>
+                <path d="M86 -217 L65 -214"/>
+              </g>
+              <ellipse cx="2" cy="-204" rx="50" ry="32" fill="#fff0dd"/>
+              <ellipse cx="-62" cy="-208" rx="15" ry="8.5" fill="#ff9d7a" opacity=".65"/>
+              <ellipse cx="66" cy="-208" rx="15" ry="8.5" fill="#ff9d7a" opacity=".65"/>
+              <g stroke="#c97a45" stroke-width="2.6" stroke-linecap="round">
+                <path d="M-48 -218 L-100 -228"/><path d="M-50 -207 L-98 -204"/>
+                <path d="M54 -218 L106 -228"/><path d="M56 -207 L104 -204"/>
+              </g>
+              <g class="boy-brows" fill="none" stroke="#a85a2a" stroke-width="4.8" stroke-linecap="round">
+                <path d="M-56 -284 Q-40 -295 -24 -296"/>
+                <path d="M64 -284 Q48 -295 32 -296"/>
+              </g>
+              <g class="in-eyes boy-eyes tb">
+                <ellipse cx="-33" cy="-248" rx="12.5" ry="17.5" fill="#33202a"/>
+                <ellipse cx="43" cy="-248" rx="12.5" ry="17.5" fill="#33202a"/>
+                <ellipse cx="-33" cy="-238" rx="8.5" ry="8.5" fill="#5d3a2e"/>
+                <ellipse cx="43" cy="-238" rx="8.5" ry="8.5" fill="#5d3a2e"/>
+                <g fill="#fff">
+                  <circle cx="-28" cy="-257" r="5"/><circle cx="48" cy="-257" r="5"/>
+                  <circle cx="-38" cy="-241" r="2.6"/><circle cx="38" cy="-241" r="2.6"/>
+                </g>
+              </g>
+              <path d="M-7 -222 C-7 -228 11 -228 11 -222 C11 -215 6 -211 2 -209 C-2 -211 -7 -215 -7 -222 Z" fill="#e06a5a"/>
+              <ellipse cx="-1" cy="-224" rx="3" ry="1.8" fill="#ffb3a0"/>
+              <path class="mouth-smile" d="M-13 -198 Q-6 -189 2 -196 Q10 -189 17 -198" fill="none" stroke="#8a4a34" stroke-width="4.4" stroke-linecap="round"/>
+              <ellipse class="mouth-o" cx="3" cy="-193" rx="7.5" ry="9.5" fill="#7c3a30"/>
+              <path d="M-54 -186 C-28 -167 28 -167 54 -186" fill="none" stroke="#2fb3a0" stroke-width="25" stroke-linecap="round"/>
+              <path d="M-54 -186 C-28 -167 28 -167 54 -186" fill="none" stroke="#7fe7c4" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 15" opacity=".75"/>
+            </g>
+
+            <!-- paw diye chokher pani mocha -->
+            <g class="wipe-arm tb">
+              <path d="M46 -164 C82 -172 112 -188 132 -204" fill="none" stroke="#f59a4e" stroke-width="30" stroke-linecap="round"/>
+              <ellipse cx="140" cy="-210" rx="19" ry="16" fill="#fff0dd" transform="rotate(-22 140 -210)"/>
+              <g stroke="#dcbda2" stroke-width="2.6" stroke-linecap="round">
+                <path d="M132 -224 L136 -215"/><path d="M144 -226 L146 -217"/>
+              </g>
+              <ellipse cx="140" cy="-206" rx="7" ry="5" fill="#ffa9bd" transform="rotate(-22 140 -206)"/>
+            </g>
+            <!-- hug-er haat -->
+            <g class="hug-arm tb">
+              <path d="M46 -162 C100 -146 148 -142 182 -153" fill="none" stroke="#f59a4e" stroke-width="32" stroke-linecap="round"/>
+              <ellipse cx="190" cy="-155" rx="18" ry="15" fill="#fff0dd" transform="rotate(10 190 -155)"/>
+              <g stroke="#dcbda2" stroke-width="2.6" stroke-linecap="round">
+                <path d="M192 -169 L192 -160"/><path d="M202 -166 L201 -157"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- hug-er heart ar hasir jhiliki -->
+      <g>
+        <use class="in-heart" style="--d:0s;--x:-26px" href="#heart" x="318" y="194" width="36" height="36" fill="#ff7a6b"/>
+        <use class="in-heart" style="--d:.18s;--x:8px" href="#heart" x="356" y="164" width="50" height="50" fill="#ff9db4"/>
+        <use class="in-heart" style="--d:.38s;--x:34px" href="#heart" x="412" y="190" width="34" height="34" fill="#ffc86b"/>
+        <use class="in-heart" style="--d:.62s;--x:-12px" href="#heart" x="344" y="228" width="22" height="22" fill="#ffd3df"/>
+        <use class="in-heart" style="--d:.9s;--x:22px" href="#heart" x="396" y="222" width="24" height="24" fill="#ff7a6b"/>
+        <use class="in-heart" style="--d:1.25s;--x:-34px" href="#heart" x="300" y="238" width="20" height="20" fill="#ff9db4"/>
+        <use class="in-heart" style="--d:1.55s;--x:16px" href="#heart" x="440" y="236" width="21" height="21" fill="#ffd3df"/>
+        <use class="in-spark" style="--d:0s" href="#inSpark" x="472" y="150" width="34" height="34" fill="#ffc86b"/>
+        <use class="in-spark" style="--d:.22s" href="#inSpark" x="528" y="212" width="26" height="26" fill="#ffd3df"/>
+        <use class="in-spark" style="--d:.45s" href="#inSpark" x="268" y="140" width="24" height="24" fill="#7fe7c4"/>
+        <use class="in-spark" style="--d:.68s" href="#inSpark" x="500" y="292" width="22" height="22" fill="#ffc86b"/>
+      </g>
+
+      <!-- kothar bubble -->
+      <g class="in-bubble" id="introBubbleBox">
+        <path d="M214 104 C224 126 234 140 245 154 C247 134 253 119 264 106 Z" fill="#fff2e9"/>
+        <rect x="56" y="18" width="304" height="94" rx="33" fill="#fff2e9"/>
+        <text class="in-bubble-label" x="208" y="48" text-anchor="middle">CHELE BIRAL</text>
+        <text class="in-bubble-text" id="introBubble" x="208" y="96" text-anchor="middle">Are you sad?</text>
+      </g>
+    </svg>
+  </div>
+  <p class="intro-sub" id="introSub"></p>
+  <div class="intro-progress" aria-hidden="true"><i></i></div>
+  <button class="intro-skip" id="introSkip" type="button">Skip koro &#8594;</button>
+</div>
+
+<div class="ambient" aria-hidden="true">
+  <img class="ambient-poster" src="assets/pond-lilies.jpg" alt="" />
+  <video id="heroVideo" src="assets/pond-lilies.mp4" poster="assets/pond-lilies.jpg" muted loop playsinline preload="auto" tabindex="-1"></video>
+</div>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="code-col">
+      <p class="hello">ekta chhoto program, sudhu ekjoner jonno…</p>
+      <h1>Code likhlam,<br /><em>Neha</em> <span class="mono">.run()</span> holo</h1>
+
+      <div class="terminal" aria-label="Animated code terminal">
+        <div class="term-bar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="term-name">neha.js</span>
+          <span class="term-status"><i></i><span id="termStatus">typing…</span></span>
+        </div>
+        <div class="code" id="codeBox" aria-live="off"></div>
+        <div class="console" id="consoleBox">&gt; node neha.js</div>
+      </div>
+    </div>
+
+    <figure class="photo-card">
+      <div class="photo-frame" id="photoFrame" title="Pic-e tap koro">
+        <div class="photo-wait">
+          <svg class="bud" aria-hidden="true"><use href="#lily"/></svg>
+          <span id="waitText">rendering neha.jpg…</span>
+        </div>
+        <img src="assets/neha.jpg" alt="Nahian Nowrin Neha — lomba kalo chul, lal lipstick, coral floral outfit ar mathar upor sunglass" />
+        <div class="scan"></div>
+      </div>
+      <svg class="frame-lily a" aria-hidden="true"><use href="#lily"/></svg>
+      <svg class="frame-lily b" aria-hidden="true"><use href="#lily"/></svg>
+      <figcaption>
+        <div class="her-name">Nahian <span class="nowrin">Nowrin</span> Neha</div>
+        <div class="her-sub">cute · pretty · lily-coded</div>
+        <div class="tap-hint">pic-e tap kore dekho to</div>
+      </figcaption>
+    </figure>
+
+    <div class="controls">
+      <button class="btn primary" id="replayBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 5v6h6"/><path d="M4.5 11a8 8 0 1 1-1 6"/></svg>
+        Abar chalao
+      </button>
+      <button class="btn" id="skipBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l10 8-10 8z"/><rect x="18" y="4" width="2.6" height="16" rx="1"/></svg>
+        Ekbare output
+      </button>
+      <button class="btn" id="rainBtn" type="button">
+        <svg aria-hidden="true"><use href="#lily"/></svg>
+        Lily brishti
+      </button>
+      <button class="btn" id="introReplayBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 3.6 4.8 8.6 7.4a8.6 8.6 0 0 1 6.8 0l5-2.6-.9 5.7a7.6 7.6 0 1 1-15 0Z"/><circle cx="9" cy="13.4" r=".4" fill="currentColor"/><circle cx="15" cy="13.4" r=".4" fill="currentColor"/><path d="M10.6 16.6q1.4 1.2 2.8 0"/></svg>
+        Intro abar dekho
+      </button>
+      <a class="btn" href="#flowerFilm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
+        Fuler film
+      </a>
+    </div>
+  </section>
+
+  <section class="note-sec" id="noteSec">
+    <p class="sec-tag">output_01 — ekta note</p>
+    <article class="note">
+      <svg class="note-lily" aria-hidden="true"><use href="#lily"/></svg>
+      <h2>Neha, ekta kotha boli?</h2>
+      <p>Code-e bug khujte boshechilam, kintu dekhlam shobcheye boro <span class="code-bit">bug</span> ta tumi nijei — tomar pic ta screen-e ashlei mon ta hang hoye jay, ar <span class="code-bit">Ctrl + C</span> chapleo theme na.</p>
+      <p>Lomba chul, lal lipstick, ar oi <b>cute pretty</b> takano ta… shotti bolte lily ful-o mone hoy tomar shamne dariye lojja peye jabe. Tai ei chhoto program tar output ekta-i rekhechi: <b>tumi haslei din ta sundor.</b></p>
+      <p>Ar jodi kokhono mon kharap hoy, ei page ta khule nio — platypus ta protibar tomar jonno ekta kore lily niye asbe, promise.</p>
+      <p class="sign">— tomar code-er ekmatro bug</p>
+    </article>
+  </section>
+
+  <section class="film-sec" id="flowerFilm">
+    <p class="sec-tag">output_02 — fuler film</p>
+    <div class="film-head">
+      <div>
+        <h2>Neha-r jonno <em>ashol ful</em>,<br />ashol video</h2>
+        <p>Code-e lily ekechi, kintu eigulo shotti shotti fota ful. Scroll korlei lily futbe, golap khulbe, ar papri gulo aste aste dulbe — thik tomar hasir motoi dhire, sundor.</p>
+      </div>
+      <button class="btn" id="videoToggle" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+        <span id="videoToggleText">Video bondho koro</span>
+      </button>
+    </div>
+
+    <div class="film-grid">
+      <figure class="film-frame f-lily">
+        <img class="film-poster" src="assets/lily-opening.jpg" alt="Pukurer panite fota pink lily, charpashe shobuj pata" />
+        <video src="assets/lily-opening.mp4" poster="assets/lily-opening.jpg" muted loop playsinline preload="metadata" aria-label="Pukurer pink lily aste aste futche, ashol time-lapse video"></video>
+        <span class="live-dot"><i></i>REAL VIDEO</span>
+        <figcaption><small>01 / LILY FOTA</small><strong>Shokal-er lily ta aste aste chokh khullo</strong></figcaption>
+      </figure>
+      <figure class="film-frame f-rose">
+        <img class="film-poster" src="assets/rose-blooming.jpg" alt="Kalo background-e boro pink golap" />
+        <video src="assets/rose-blooming.mp4" poster="assets/rose-blooming.jpg" muted loop playsinline preload="metadata" aria-label="Kalo background-e pink golap futche, ashol time-lapse video"></video>
+        <span class="live-dot"><i></i>REAL VIDEO</span>
+        <figcaption><small>02 / GOLAP</small><strong>Golap tao lojja peye futlo</strong></figcaption>
+      </figure>
+      <figure class="film-frame f-peony">
+        <img class="film-poster" src="assets/peony-blooming.jpg" alt="Halka pink peony ful kach theke" />
+        <video src="assets/peony-blooming.mp4" poster="assets/peony-blooming.jpg" muted loop playsinline preload="metadata" aria-label="Pink peony fuler papri khulche, ashol time-lapse video"></video>
+        <figcaption><small>03 / PEONY</small><strong>Papri kholar chhoto jadu</strong></figcaption>
+      </figure>
+      <figure class="film-frame f-field">
+        <img class="film-poster" src="assets/pink-flower-field.jpg" alt="Holud fuler mathe ekta pink ful" />
+        <video src="assets/pink-flower-field.mp4" poster="assets/pink-flower-field.jpg" muted loop playsinline preload="metadata" aria-label="Holud fuler mathe ekta pink ful batase dulche, ashol video"></video>
+        <figcaption><small>04 / PINK FUL</small><strong>Holud fuler bhire ekta pink mon</strong></figcaption>
+      </figure>
+      <figure class="film-frame f-close">
+        <img class="film-poster" src="assets/peruvian-lily.jpg" alt="Holud Peruvian lily-r papri kach theke" />
+        <video src="assets/peruvian-lily.mp4" poster="assets/peruvian-lily.jpg" muted loop playsinline preload="metadata" aria-label="Holud Peruvian lily-r papri kach theke, ashol close-up video"></video>
+        <figcaption><small>05 / LILY CLOSE-UP</small><strong>Papri gulo ekdom kach theke</strong></figcaption>
+      </figure>
+    </div>
+    <p class="film-credits">Ashol video gulo Wikimedia Commons theke, clip trim ar mobile-er jonno optimize kora: pond lily — <a href="https://commons.wikimedia.org/wiki/File:Water_lilies_in_Singapore.webm" target="_blank" rel="noopener">Jnzl's Public Domain Photos</a> (CC BY 2.0) · lily fota — <a href="https://commons.wikimedia.org/wiki/File:Water_lily_opening_bloom_20fps.ogv" target="_blank" rel="noopener">SecretDisc</a> (CC BY-SA 3.0) · golap — <a href="https://commons.wikimedia.org/wiki/File:Time-lapse_of_opening_red_rose_isolated_on_black_background.Blooming_red_roses_flower_buds.webm" target="_blank" rel="noopener">Alex Tr</a> (CC BY 3.0) · peony — <a href="https://commons.wikimedia.org/wiki/File:Time_lapse_of_Peony_flower_blooming.webm" target="_blank" rel="noopener">Zuzka Slaninková</a> (CC BY 3.0) · pink ful — <a href="https://commons.wikimedia.org/wiki/File:Pink_flower_close_up.webm" target="_blank" rel="noopener">Editor</a> (CC BY 3.0) · lily close-up — <a href="https://commons.wikimedia.org/wiki/File:Close-up_of_yellow_flowers.webm" target="_blank" rel="noopener">The Nature Box</a> (CC BY-SA 4.0).</p>
+  </section>
+
+  <section class="pond-sec">
+    <p class="sec-tag">output_03 — lily pond</p>
+    <div class="pond-head">
+      <h2>Tarpor platypus ta <em>lily niye</em> elo</h2>
+      <p>Jei ful-e touch korba, platypus shei ful tai tule Neha ke dibe. 6 ta ful holei full bouquet!</p>
+    </div>
+
+    <div class="pond" id="pond" role="group" aria-label="Raat-er lily pond — ful-e touch korle platypus shei ful tule Neha ke dibe">
+      <p class="pond-hint"><b>Ful-e touch koro</b> — platypus shei ful tai tule Neha ke dibe</p>
+      <div class="moon"></div>
+      <svg class="reeds l" aria-hidden="true"><use href="#reeds"/></svg>
+      <svg class="reeds r" aria-hidden="true"><use href="#reeds"/></svg>
+      <div class="water"></div>
+      <svg class="waves" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 14 Q37 2 75 14 T150 14 T225 14 T300 14 T375 14 T450 14 T525 14 T600 14 T675 14 T750 14 T825 14 T900 14 T975 14 T1050 14 T1125 14 T1200 14 V26 H0Z" fill="rgba(127,220,215,.35)"/>
+      </svg>
+      <svg class="waves w2" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 14 Q37 2 75 14 T150 14 T225 14 T300 14 T375 14 T450 14 T525 14 T600 14 T675 14 T750 14 T825 14 T900 14 T975 14 T1050 14 T1125 14 T1200 14 V26 H0Z" fill="rgba(190,240,235,.5)"/>
+      </svg>
+
+      <span class="ripple" style="left:18%;bottom:44px"></span>
+      <span class="ripple" style="left:56%;bottom:22px;animation-delay:1.1s"></span>
+      <span class="ripple" style="left:82%;bottom:58px;animation-delay:2s"></span>
+      <span class="ripple" style="left:38%;bottom:78px;animation-delay:.6s"></span>
+
+      <span class="pad" style="left:4%;bottom:26px;width:96px;height:26px"></span>
+      <span class="pad" style="left:30%;bottom:12px;width:78px;height:21px"></span>
+      <span class="pad" style="right:6%;bottom:20px;width:104px;height:28px"></span>
+      <span class="pad" style="right:30%;bottom:66px;width:66px;height:18px"></span>
+      <span class="pad" style="left:14%;bottom:82px;width:58px;height:16px"></span>
+
+      <button class="pond-lily" type="button" data-name="Golapi lily" data-tint="saturate(1.08)" style="left:5.5%;bottom:34px;width:92px;height:92px;--d:.1s;--rot:-8deg;--tint:saturate(1.08)" aria-label="Golapi lily ta platypus diye Neha ke dao"><svg aria-hidden="true"><use href="#lily"/></svg></button>
+      <button class="pond-lily" type="button" data-name="Beguni lily" data-tint="hue-rotate(-58deg) saturate(1.15)" style="left:15%;bottom:88px;width:58px;height:58px;--d:.55s;--rot:10deg;--tint:hue-rotate(-58deg) saturate(1.15)" aria-label="Beguni lily ta platypus diye Neha ke dao"><svg aria-hidden="true"><use href="#lily"/></svg></button>
+      <button class="pond-lily" type="button" data-name="Lalche lily" data-tint="hue-rotate(-16deg) saturate(1.35)" style="left:31.5%;bottom:20px;width:70px;height:70px;--d:.85s;--rot:-4deg;--tint:hue-rotate(-16deg) saturate(1.35)" aria-label="Lalche lily ta platypus diye Neha ke dao"><svg aria-hidden="true"><use href="#lily"/></svg></button>
+      <button class="pond-lily" type="button" data-name="Shonali lily" data-tint="hue-rotate(48deg) saturate(1.25) brightness(1.05)" style="right:31%;bottom:74px;width:62px;height:62px;--d:1.15s;--rot:7deg;--tint:hue-rotate(48deg) saturate(1.25) brightness(1.05)" aria-label="Shonali lily ta platypus diye Neha ke dao"><svg aria-hidden="true"><use href="#lily"/></svg></button>
+      <button class="pond-lily" type="button" data-name="Peach lily" data-tint="hue-rotate(20deg) brightness(1.08)" style="right:7.5%;bottom:30px;width:98px;height:98px;--d:.35s;--rot:9deg;--tint:hue-rotate(20deg) brightness(1.08)" aria-label="Peach lily ta platypus diye Neha ke dao"><svg aria-hidden="true"><use href="#lily"/></svg></button>
+      <button class="pond-lily" type="button" data-name="Magenta lily" data-tint="hue-rotate(-34deg) saturate(1.45)" style="left:60%;bottom:8px;width:54px;height:54px;--d:1.45s;--rot:-12deg;--tint:hue-rotate(-34deg) saturate(1.45)" aria-label="Magenta lily ta platypus diye Neha ke dao"><svg aria-hidden="true"><use href="#lily"/></svg></button>
+
+      <span class="firefly" style="left:16%;top:34%;--d:0s;--t:7s;--fx:56px;--fy:-30px"></span>
+      <span class="firefly" style="left:34%;top:22%;--d:1.2s;--t:8.5s;--fx:-44px;--fy:26px"></span>
+      <span class="firefly" style="left:52%;top:40%;--d:.6s;--t:6.4s;--fx:38px;--fy:-42px"></span>
+      <span class="firefly" style="left:70%;top:26%;--d:1.8s;--t:9s;--fx:-58px;--fy:-20px"></span>
+      <span class="firefly" style="left:86%;top:44%;--d:.3s;--t:7.6s;--fx:-36px;--fy:30px"></span>
+      <span class="firefly" style="left:44%;top:52%;--d:2.2s;--t:8s;--fx:64px;--fy:-18px"></span>
+
+      <div class="platy-track" id="platyTrack">
+        <div class="carry-flower" id="carryFlower" aria-hidden="true"><svg><use href="#lily"/></svg></div>
+        <span class="wake"></span>
+        <div class="platy-bob">
+          <svg viewBox="0 0 290 175" aria-hidden="true">
+            <!-- flat beaver tail -->
+            <g class="tail">
+              <path d="M78 96 C46 78 14 80 4 96 C-2 108 6 124 30 128 C54 132 74 122 82 110Z" fill="#5d4034"/>
+              <g stroke="#4a3128" stroke-width="2" fill="none" opacity=".8">
+                <path d="M16 92 C30 102 34 114 32 126"/><path d="M36 88 C48 98 52 110 50 128"/><path d="M58 90 C66 100 68 112 66 124"/>
+                <path d="M6 106 C30 100 58 100 80 106"/>
+              </g>
+            </g>
+            <!-- back foot -->
+            <g class="foot1">
+              <path d="M112 128 C100 140 92 150 96 158 C104 154 108 158 112 162 C116 156 122 158 128 160 C128 148 122 136 118 128Z" fill="#c97e4e"/>
+            </g>
+            <!-- body -->
+            <ellipse cx="138" cy="104" rx="78" ry="40" fill="#8a5a3b"/>
+            <ellipse cx="146" cy="118" rx="60" ry="26" fill="#a9744f"/>
+            <path d="M74 88 C96 66 150 60 188 76 C150 70 104 74 74 88Z" fill="#9c6a45"/>
+            <g stroke="#75502f" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".65">
+              <path d="M96 84 q6 6 4 14"/><path d="M122 78 q6 6 4 14"/><path d="M148 78 q6 6 4 13"/>
+            </g>
+            <!-- front foot -->
+            <g class="foot2">
+              <path d="M186 130 C176 142 170 152 174 160 C182 156 186 160 190 164 C194 158 200 160 206 162 C206 150 200 138 194 130Z" fill="#d68c55"/>
+            </g>
+            <!-- head -->
+            <circle cx="206" cy="86" r="37" fill="#8a5a3b"/>
+            <path d="M186 56 C182 44 188 36 196 32 C194 40 196 44 200 40 C206 34 214 36 216 42 C208 44 204 50 206 56Z" fill="#75502f"/>
+            <ellipse cx="216" cy="104" rx="24" ry="16" fill="#a9744f"/>
+            <!-- bill -->
+            <path d="M228 84 C250 76 278 80 284 90 C288 98 282 108 262 111 C242 114 226 108 222 99 C219 92 221 87 228 84Z" fill="#5b4a56"/>
+            <path d="M226 98 C246 104 268 104 284 96" stroke="#463842" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <ellipse cx="268" cy="88" rx="3.4" ry="2.4" fill="#3c2f38"/>
+            <ellipse cx="256" cy="86" rx="3" ry="2.1" fill="#3c2f38"/>
+            <!-- eye + blush -->
+            <circle cx="212" cy="82" r="6.4" fill="#241419"/>
+            <circle cx="214.5" cy="79.5" r="2.3" fill="#fff"/>
+            <path d="M200 70 q10 -6 20 -2" stroke="#5d3d24" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <ellipse cx="196" cy="98" rx="9" ry="5.5" fill="#ff9db4" opacity=".75"/>
+            <!-- arm holding the lily -->
+            <g class="held-lily">
+              <path d="M196 112 C200 88 206 64 218 44" stroke="#2e7d57" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M204 80 C190 76 180 82 176 94 C188 96 200 92 204 80Z" fill="#358a63"/>
+              <use href="#lily" x="182" y="-34" width="82" height="82"/>
+            </g>
+            <ellipse cx="196" cy="112" rx="13" ry="9" fill="#7c4f31" transform="rotate(-24 196 112)"/>
+            <g stroke="#5d3d24" stroke-width="2" stroke-linecap="round">
+              <path d="M190 106 l-3 -5"/><path d="M197 104 l-1 -6"/><path d="M204 105 l2 -5"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="gift-stage" id="giftStage">
+      <div class="gift-neha">
+        <img src="assets/neha.jpg" alt="Nahian Nowrin Neha" />
+        <div>
+          <strong>Nahian <em>Nowrin</em> Neha</strong>
+          <p class="gift-msg" id="giftMsg" aria-live="polite">Bouquet ta tomar jonno banano hocche. Uporer pond theke ekta ful-e touch koro to.</p>
+        </div>
+      </div>
+      <div class="bouquet" id="bouquet" role="img" aria-label="Neha-r jonno banano lily bouquet">
+        <svg class="stems-svg" viewBox="0 0 320 330" aria-hidden="true">
+          <g fill="none" stroke="#2e7d57" stroke-width="4" stroke-linecap="round"><path d="M160 286 C160 230 160 128 160 92" /><path d="M160 286 C143 230 112 154 92 118" /><path d="M160 286 C177 230 208 154 228 118" /><path d="M160 286 C134 230 87 222 56 186" /><path d="M160 286 C186 230 233 222 264 186" /><path d="M160 286 C160 230 160 212 160 176" /></g>
+          <path d="M138 210 C104 196 82 202 68 226 C96 234 126 230 138 210Z" fill="#358a63"/>
+          <path d="M184 204 C216 188 240 194 254 218 C228 228 198 224 184 204Z" fill="#2e7d57"/>
+        </svg>
+        <span class="slot" style="left:50.00%;top:17.58%;width:36.88%;aspect-ratio:1;--r:0deg;z-index:4"><svg aria-hidden="true"><use href="#lily"/></svg></span>
+        <span class="slot" style="left:28.75%;top:25.45%;width:34.38%;aspect-ratio:1;--r:-16deg;z-index:3"><svg aria-hidden="true"><use href="#lily"/></svg></span>
+        <span class="slot" style="left:71.25%;top:25.45%;width:34.38%;aspect-ratio:1;--r:16deg;z-index:3"><svg aria-hidden="true"><use href="#lily"/></svg></span>
+        <span class="slot" style="left:17.50%;top:46.06%;width:32.50%;aspect-ratio:1;--r:-28deg;z-index:3"><svg aria-hidden="true"><use href="#lily"/></svg></span>
+        <span class="slot" style="left:82.50%;top:46.06%;width:32.50%;aspect-ratio:1;--r:28deg;z-index:3"><svg aria-hidden="true"><use href="#lily"/></svg></span>
+        <span class="slot" style="left:50.00%;top:43.03%;width:40.00%;aspect-ratio:1;--r:0deg;z-index:5"><svg aria-hidden="true"><use href="#lily"/></svg></span>
+        <svg class="wrap-svg" viewBox="0 0 320 330" aria-hidden="true">
+          <path d="M160 330 L74 196 C112 178 142 190 160 206Z" fill="#f3cdb9"/>
+          <path d="M160 330 L246 196 C208 178 178 190 160 206Z" fill="#eeb9c6"/>
+          <path d="M160 330 L122 214 C140 204 180 204 198 214Z" fill="#f8e3d3"/>
+          <g stroke="rgba(160,90,100,.35)" stroke-width="2" fill="none">
+            <path d="M160 326 L96 204"/><path d="M160 326 L224 204"/>
+          </g>
+          <path d="M160 262 C132 238 104 240 100 258 C97 278 130 284 160 268Z" fill="#ff7a6b"/>
+          <path d="M160 262 C188 238 216 240 220 258 C223 278 190 284 160 268Z" fill="#ff8d7e"/>
+          <path d="M152 268 L140 306 L156 298 L164 310 L168 268Z" fill="#f2718c"/>
+          <circle cx="160" cy="264" r="11" fill="#c2435c"/>
+        </svg>
+      </div>
+      <div class="gift-side">
+        <p class="gift-count"><b id="flowerCount">0 / 6</b> FUL BOUQUET-TE</p>
+        <p class="gift-need" id="flowerNeed">Full bouquet-r jonno aro 6 ta ful lagbe.</p>
+        <div class="gift-dots" id="giftDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <button class="btn" id="resetBouquet" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 5v6h6"/><path d="M4.5 11a8 8 0 1 1-1 6"/></svg>
+          Abar shuru koro
+        </button>
+      </div>
+      <div class="present-note">
+        <h3>Neha, full bouquet ta sudhu tomar jonno</h3>
+        <p>Platypus ta pond-er 6 ta ful ekta ekta kore tule eneche, kintu shotti kotha holo — ful gulo jotota sundor, tomar hasi tar cheye onek beshi sundor. Bouquet ta nio, ar hasi ta rekhe dio.</p>
+      </div>
+    </div>
+    <p class="music-credit">Background music: ei page-er nijer code diye banano halka piano tune (Web Audio) — kono bahirer gaan na. Prothom touch-ei bajbe, niche dan pasher button diye bondho/chalano jabe.</p>
+  </section>
+
+  <footer>
+    <div class="out">
+      <b>exit code 0</b> · errors: 0 · crush: <span class="rose">1 (unresolved, iccha korei)</span><br />
+      Nahian Nowrin Neha — tumi haslei program successful.
+    </div>
+    <a class="btn" href="assets/nahian-nowrin-neha-project.zip" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6.5 10.5 12 16l5.5-5.5"/><path d="M4 20h16"/></svg>
+      Project folder download
+    </a>
+  </footer>
+</div>
+
+<button class="music-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Background music chalao ba bondho koro">
+  <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span id="musicBtnText">Music chalao</span>
+</button>
+
+<div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
+
+<script>
+(function(){
+  "use strict";
+  var LINES = [
+    [["const ","kw"],["girl","var"],[" = {","pn"]],
+    [["  name","prop"],[": ","pn"],["\"Nahian Nowrin Neha\"","str"],[",","pn"]],
+    [["  smile","prop"],[": ","pn"],["\"osomvob cute\"","str"],[",","pn"]],
+    [["  look","prop"],[": ","pn"],["\"pretty, lily-r moto soft\"","str"],[",","pn"]],
+    [["  bug","prop"],[": ","pn"],["\"pic dekhlei mon hang\"","str"]],
+    [["};","pn"]],
+    [["if","kw"],[" (","pn"],["girl","var"],[".","pn"],["smile","prop"],[") ","pn"],["heart","var"],[".","pn"],["run","fn"],["();","pn"]],
+    [["render","fn"],["(","pn"],["girl","var"],[".","pn"],["pic","prop"],[");  ","pn"],["// ashtese…","cm"]],
+    [["bloom","fn"],["(","pn"],["\"lily\"","str"],[");  ","pn"],["send","fn"],["(","pn"],["platypus","var"],[");","pn"]]
+  ];
+
+  var codeBox = document.getElementById("codeBox");
+  var consoleBox = document.getElementById("consoleBox");
+  var statusEl = document.getElementById("termStatus");
+  var waitText = document.getElementById("waitText");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var timers = [];
+  var runId = 0;
+
+  function later(fn, ms){ var t = setTimeout(fn, ms); timers.push(t); return t; }
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+
+  function buildLines(){
+    codeBox.innerHTML = "";
+    return LINES.map(function(tokens, i){
+      var row = document.createElement("div"); row.className = "cl";
+      var no = document.createElement("span"); no.className = "no"; no.textContent = i + 1;
+      var tx = document.createElement("span"); tx.className = "tx";
+      row.appendChild(no); row.appendChild(tx); codeBox.appendChild(row);
+      return { tx: tx, tokens: tokens };
+    });
+  }
+
+  function fillAll(rows){
+    rows.forEach(function(r){
+      r.tx.innerHTML = "";
+      r.tokens.forEach(function(t){
+        var s = document.createElement("span"); s.className = t[1]; s.textContent = t[0];
+        r.tx.appendChild(s);
+      });
+    });
+  }
+
+  function finish(id, instant){
+    if (id !== runId) return;
+    statusEl.textContent = "running";
+    consoleBox.innerHTML = "<span class=\"ok\">✓ compiled</span> · <span class=\"heart-txt\">crush detected</span>";
+    document.body.classList.add("is-revealed");
+    later(function(){ if (id === runId){ document.body.classList.add("is-noted"); petalRain(14); } }, instant ? 60 : 1150);
+    later(function(){ if (id === runId) document.body.classList.add("is-bloomed"); }, instant ? 140 : 2300);
+  }
+
+  function play(instant){
+    runId++;
+    var id = runId;
+    clearTimers();
+    document.body.classList.remove("is-revealed","is-noted","is-bloomed");
+    statusEl.textContent = "typing…";
+    consoleBox.innerHTML = "&gt; node neha.js";
+    waitText.textContent = "rendering neha.jpg…";
+    var rows = buildLines();
+
+    if (instant || reduced){ fillAll(rows); finish(id, true); return; }
+
+    var cursor = document.createElement("span"); cursor.className = "cursor";
+    var li = 0, ti = 0, ci = 0, span = null;
+
+    function step(){
+      if (id !== runId) return;
+      if (li >= rows.length){ cursor.remove(); later(function(){ finish(id, false); }, 420); return; }
+      var row = rows[li];
+      row.tx.appendChild(cursor);
+      if (ti >= row.tokens.length){
+        li++; ti = 0; ci = 0; span = null;
+        if (li === 7) waitText.textContent = "pic paoa geche…";
+        later(step, li >= rows.length ? 60 : 190);
+        return;
+      }
+      var token = row.tokens[ti];
+      if (!span){
+        span = document.createElement("span"); span.className = token[1];
+        row.tx.insertBefore(span, cursor);
+      }
+      var ch = token[0].charAt(ci);
+      span.textContent += ch;
+      ci++;
+      if (ci >= token[0].length){ ti++; ci = 0; span = null; }
+      var delay = ch === " " ? 8 : (token[1] === "str" ? 20 : 15);
+      later(step, delay + Math.random() * 22);
+    }
+    later(step, 480);
+  }
+
+  /* lily petal rain */
+  var layer = document.getElementById("petalLayer");
+  function petalRain(n){
+    if (reduced) return;
+    for (var i = 0; i < n; i++){
+      var p = document.createElement("span");
+      p.className = "petal";
+      p.style.left = (Math.random() * 92) + "%";
+      p.style.setProperty("--d", (Math.random() * 1.6).toFixed(2) + "s");
+      p.style.setProperty("--t", (4.6 + Math.random() * 3.4).toFixed(2) + "s");
+      p.style.setProperty("--sw", (30 + Math.random() * 90).toFixed(0) + "px");
+      var s = .7 + Math.random() * .9;
+      p.style.width = (17 * s) + "px"; p.style.height = (24 * s) + "px";
+      layer.appendChild(p);
+      (function(el){ setTimeout(function(){ el.remove(); }, 10000); })(p);
+    }
+  }
+
+  /* hearts when her pic is tapped */
+  var frame = document.getElementById("photoFrame");
+  frame.addEventListener("click", function(e){
+    if (!document.body.classList.contains("is-revealed")){ play(true); return; }
+    var r = frame.getBoundingClientRect();
+    var x = e.clientX - r.left, y = e.clientY - r.top;
+    var colors = ["#ff7a6b","#ff9db4","#ffc86b","#ffd3df"];
+    for (var i = 0; i < 7; i++){
+      var h = document.createElementNS("http://www.w3.org/2000/svg","svg");
+      h.setAttribute("class","float-heart");
+      h.style.left = (x + (Math.random()*56 - 28)) + "px";
+      h.style.top = (y + (Math.random()*24 - 12)) + "px";
+      h.style.color = colors[i % colors.length];
+      h.style.setProperty("--dx", (Math.random()*110 - 55).toFixed(0) + "px");
+      h.style.setProperty("--rr", (Math.random()*50 - 25).toFixed(0) + "deg");
+      h.style.animationDelay = (i * 60) + "ms";
+      var u = document.createElementNS("http://www.w3.org/2000/svg","use");
+      u.setAttribute("href","#heart"); u.setAttribute("fill","currentColor");
+      h.appendChild(u); frame.appendChild(h);
+      (function(el){ setTimeout(function(){ el.remove(); }, 2100); })(h);
+    }
+  });
+
+  document.getElementById("replayBtn").addEventListener("click", function(){
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    play(false);
+  });
+  document.getElementById("skipBtn").addEventListener("click", function(){ play(true); });
+  document.getElementById("rainBtn").addEventListener("click", function(){ petalRain(30); });
+
+  /* ashol fuler video: screen-e ashle load + play, baire gele pause — mobile halka thake */
+  var heroVideo = document.getElementById("heroVideo");
+  var filmVideos = Array.prototype.slice.call(document.querySelectorAll(".film-frame video"));
+  var allVideos = [heroVideo].concat(filmVideos);
+  var videosOn = !reduced;
+  var toggleBtn = document.getElementById("videoToggle");
+  var toggleText = document.getElementById("videoToggleText");
+
+  allVideos.forEach(function(v){
+    v.muted = true;
+    v.defaultMuted = true;
+    v.addEventListener("playing", function(){ v.classList.add("is-playing"); });
+    v.addEventListener("error", function(){ v.classList.remove("is-playing"); }, true);
+    v.addEventListener("emptied", function(){ v.classList.remove("is-playing"); });
+    /* src jodi ektu dere boshe, ready howa matroi screen-e thakle chaliye dao */
+    v.addEventListener("canplay", function(){ if (isNearScreen(v)) startVideo(v); });
+  });
+  function isNearScreen(v){
+    var r = v.getBoundingClientRect();
+    return r.bottom > -240 && r.top < window.innerHeight + 240;
+  }
+  function startVideo(v){
+    if (!videosOn) return;
+    v.muted = true;
+    var pr = v.play();
+    if (pr && pr.catch) pr.catch(function(){ v.classList.remove("is-playing"); });
+  }
+  function startVisibleVideos(){
+    allVideos.forEach(function(v){ if (isNearScreen(v)) startVideo(v); });
+  }
+  function syncToggle(){
+    toggleText.textContent = videosOn ? "Video bondho koro" : "Video chalao";
+    toggleBtn.setAttribute("aria-pressed", videosOn ? "false" : "true");
+  }
+  if ("IntersectionObserver" in window){
+    var videoWatcher = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) startVideo(en.target);
+        else en.target.pause();
+      });
+    }, { rootMargin: "240px 0px", threshold: 0.08 });
+    allVideos.forEach(function(v){ videoWatcher.observe(v); });
+  } else if (videosOn){
+    allVideos.forEach(startVideo);
+  }
+  if (!videosOn) heroVideo.pause();
+  syncToggle();
+  toggleBtn.addEventListener("click", function(){
+    videosOn = !videosOn;
+    syncToggle();
+    if (!videosOn){ allVideos.forEach(function(v){ v.pause(); }); return; }
+    startVisibleVideos();
+  });
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) allVideos.forEach(function(v){ v.pause(); });
+    else startVisibleVideos();
+  });
+  window.addEventListener("load", startVisibleVideos);
+  [600, 1600, 3200].forEach(function(ms){ setTimeout(startVisibleVideos, ms); });
+
+  /* ================= sundor background music =================
+     Nijer code diye banano halka piano tune (Web Audio) — kono bahirer
+     gaan ba file na. Browser-er niyom mene prothom touch/click theke
+     bajbe; niche dan pasher button diye on/off. */
+  var musicBtn = document.getElementById("musicBtn");
+  var musicBtnText = document.getElementById("musicBtnText");
+  var audioCtx = null, masterGain = null, musicTimer = null;
+  var musicOn = false, musicStep = 0, nextNoteAt = 0;
+  var CHORDS = [           /* Cmaj7 - Am7 - Fmaj7 - G, midi note */
+    [48, 52, 55, 59], [45, 48, 52, 55], [41, 45, 48, 52], [43, 47, 50, 55]
+  ];
+  var ARP = [1, 2, 3, 2, 3, 1, 2, 3];
+  function midiHz(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+  function pianoNote(midi, at, vol, len){
+    var g = audioCtx.createGain();
+    g.gain.setValueAtTime(0, at);
+    g.gain.linearRampToValueAtTime(vol, at + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0004, at + len);
+    g.connect(masterGain);
+    [[1, "sine", 1], [2, "triangle", 0.32], [3, "sine", 0.1]].forEach(function(part){
+      var o = audioCtx.createOscillator(), og = audioCtx.createGain();
+      o.type = part[1]; o.frequency.value = midiHz(midi) * part[0];
+      og.gain.value = part[2];
+      o.connect(og); og.connect(g);
+      o.start(at); o.stop(at + len + 0.1);
+    });
+  }
+  function scheduleMusic(){
+    while (nextNoteAt < audioCtx.currentTime + 0.6){
+      var chord = CHORDS[Math.floor(musicStep / 8) % CHORDS.length];
+      var beat = musicStep % 8;
+      if (beat === 0){
+        pianoNote(chord[0] - 12, nextNoteAt, 0.5, 4.2);          /* bass */
+        chord.forEach(function(m){ pianoNote(m, nextNoteAt, 0.07, 4.2); }); /* norom pad */
+      }
+      if (beat === 4) pianoNote(chord[0] - 5, nextNoteAt, 0.26, 2.6);
+      pianoNote(chord[ARP[beat]] + 12, nextNoteAt, beat % 2 ? 0.2 : 0.3, 2.2);
+      if (beat === 6) pianoNote(chord[3] + 19, nextNoteAt + 0.24, 0.12, 2.4); /* chhoto jhiliki */
+      nextNoteAt += 0.52;
+      musicStep++;
+    }
+  }
+  function setMusicUI(){
+    musicBtn.classList.toggle("playing", musicOn);
+    musicBtn.setAttribute("aria-pressed", musicOn ? "true" : "false");
+    musicBtnText.textContent = musicOn ? "Music bondho" : "Music chalao";
+  }
+  function startMusic(){
+    if (musicOn) return;
+    try {
+      if (!audioCtx){
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = new AC();
+        var comp = audioCtx.createDynamicsCompressor();
+        comp.connect(audioCtx.destination);
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0;
+        masterGain.connect(comp);
+        var delay = audioCtx.createDelay(1); delay.delayTime.value = 0.31;
+        var fb = audioCtx.createGain(); fb.gain.value = 0.32;
+        var wet = audioCtx.createGain(); wet.gain.value = 0.22;
+        masterGain.connect(delay); delay.connect(fb); fb.connect(delay);
+        delay.connect(wet); wet.connect(comp);
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      musicOn = true;
+      masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+      masterGain.gain.setValueAtTime(masterGain.gain.value, audioCtx.currentTime);
+      masterGain.gain.linearRampToValueAtTime(0.34, audioCtx.currentTime + 1.2);
+      nextNoteAt = audioCtx.currentTime + 0.08;
+      scheduleMusic();
+      musicTimer = setInterval(scheduleMusic, 200);
+      setMusicUI();
+    } catch (e) { musicOn = false; setMusicUI(); }
+  }
+  function stopMusic(){
+    if (!musicOn) return;
+    musicOn = false;
+    clearInterval(musicTimer); musicTimer = null;
+    if (audioCtx && masterGain){
+      masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+      masterGain.gain.setValueAtTime(masterGain.gain.value, audioCtx.currentTime);
+      masterGain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.5);
+    }
+    setMusicUI();
+  }
+  function musicFlourish(){
+    if (!musicOn || !audioCtx) return;
+    [60, 64, 67, 71, 76, 79].forEach(function(m, i){
+      pianoNote(m, audioCtx.currentTime + i * 0.13, 0.32, 3);
+    });
+  }
+  musicBtn.addEventListener("click", function(){ musicOn ? stopMusic() : startMusic(); });
+  /* prothom touch/click-ei music shuru (music button-e chaple shetai thik korbe) */
+  document.addEventListener("pointerdown", function firstTouch(e){
+    document.removeEventListener("pointerdown", firstTouch);
+    if (e.target && e.target.closest && e.target.closest("#musicBtn")) return;
+    startMusic();
+  });
+  document.addEventListener("visibilitychange", function(){
+    if (!audioCtx) return;
+    if (document.hidden) audioCtx.suspend();
+    else if (musicOn){ audioCtx.resume(); nextNoteAt = Math.max(nextNoteAt, audioCtx.currentTime + 0.08); }
+  });
+
+  /* ================= ful touch -> platypus -> bouquet ================= */
+  var pond = document.getElementById("pond");
+  var track = document.getElementById("platyTrack");
+  var carry = document.getElementById("carryFlower");
+  var stage = document.getElementById("giftStage");
+  var bouquet = document.getElementById("bouquet");
+  var giftMsg = document.getElementById("giftMsg");
+  var countEl = document.getElementById("flowerCount");
+  var needEl = document.getElementById("flowerNeed");
+  var dots = Array.prototype.slice.call(document.querySelectorAll("#giftDots i"));
+  var slots = Array.prototype.slice.call(bouquet.querySelectorAll(".slot"));
+  var pondFlowers = Array.prototype.slice.call(pond.querySelectorAll("button.pond-lily"));
+  var TOTAL = pondFlowers.length;
+  var collected = 0, delivering = false, platyDir = 1;
+
+  function wait(ms){ return new Promise(function(r){ setTimeout(r, reduced ? Math.min(ms, 60) : ms); }); }
+  function updateCount(){
+    countEl.textContent = collected + " / " + TOTAL;
+    dots.forEach(function(d, i){ d.classList.toggle("on", i < collected); });
+    var left = TOTAL - collected;
+    needEl.textContent = left > 0
+      ? "Full bouquet-r jonno aro " + left + " ta ful lagbe."
+      : "Bouquet full! Platypus ta Neha ke diye diyeche.";
+  }
+  function takeManualControl(){
+    if (track.classList.contains("manual")) return;
+    var pr = pond.getBoundingClientRect(), tr = track.getBoundingClientRect();
+    var m = /matrix\((-?[\d.]+)/.exec(getComputedStyle(track).transform || "");
+    platyDir = (m && parseFloat(m[1]) < 0) ? -1 : 1;
+    track.classList.add("manual");
+    track.style.transitionDuration = "0ms";
+    track.style.transform = "translateX(" + (tr.left - pr.left - 6) + "px) scaleX(" + platyDir + ")";
+    void track.offsetWidth;
+  }
+  function swimTo(centerX){
+    takeManualControl();
+    var pr = pond.getBoundingClientRect(), tr = track.getBoundingClientRect();
+    var w = tr.width, curLeft = tr.left - pr.left;
+    platyDir = centerX >= curLeft + w / 2 ? 1 : -1;
+    var head = platyDir === 1 ? w * 0.74 : w * 0.26;
+    var left = Math.max(0, Math.min(pr.width - w, centerX - head));
+    var dist = Math.abs(left - curLeft);
+    var ms = reduced ? 60 : Math.max(420, Math.min(1500, dist * 2.4));
+    track.style.transitionDuration = ms + "ms";
+    track.style.transform = "translateX(" + (left - 6) + "px) scaleX(" + platyDir + ")";
+    return wait(ms + 40);
+  }
+  function sparkHearts(host, x, y){
+    if (reduced) return;
+    var colors = ["#ff7a6b", "#ff9db4", "#ffc86b", "#ffd3df"];
+    for (var i = 0; i < 6; i++){
+      var h = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      h.setAttribute("class", "pond-spark");
+      h.style.left = (x + Math.random() * 50 - 25) + "px";
+      h.style.top = (y + Math.random() * 20 - 10) + "px";
+      h.style.color = colors[i % colors.length];
+      h.style.setProperty("--dx", (Math.random() * 90 - 45).toFixed(0) + "px");
+      h.style.animationDelay = (i * 55) + "ms";
+      var u = document.createElementNS("http://www.w3.org/2000/svg", "use");
+      u.setAttribute("href", "#heart"); u.setAttribute("fill", "currentColor");
+      h.appendChild(u); host.appendChild(h);
+      (function(el){ setTimeout(function(){ el.remove(); }, 1800); })(h);
+    }
+  }
+  function flyToSlot(fromRect, slot, tint){
+    var to = slot.getBoundingClientRect();
+    if (reduced || !document.body.animate) return wait(60);
+    var el = document.createElement("div");
+    el.className = "fly-flower";
+    el.innerHTML = '<svg aria-hidden="true"><use href="#lily"/></svg>';
+    el.querySelector("svg").style.filter = tint;
+    el.style.left = fromRect.left + "px"; el.style.top = fromRect.top + "px";
+    el.style.width = fromRect.width + "px"; el.style.height = fromRect.height + "px";
+    document.body.appendChild(el);
+    var dx = (to.left + to.width / 2) - (fromRect.left + fromRect.width / 2);
+    var dy = (to.top + to.height / 2) - (fromRect.top + fromRect.height / 2);
+    var scale = to.width / fromRect.width;
+    var anim = el.animate([
+      { transform: "translate(0,0) rotate(0deg) scale(1)" },
+      { transform: "translate(" + dx * 0.5 + "px," + (dy * 0.5 - 90) + "px) rotate(-14deg) scale(" + (1 + scale) / 2 + ")", offset: 0.55 },
+      { transform: "translate(" + dx + "px," + dy + "px) rotate(0deg) scale(" + scale + ")" }
+    ], { duration: 950, easing: "cubic-bezier(.3,.05,.25,1)", fill: "forwards" });
+    return anim.finished.catch(function(){}).then(function(){ el.remove(); });
+  }
+  function presentBouquet(){
+    stage.classList.add("presented");
+    track.classList.add("celebrate");
+    giftMsg.textContent = "Hoye geche! Platypus ta full bouquet ta tomar hate diye dilo, Neha.";
+    musicFlourish();
+    petalRain(38);
+    var br = bouquet.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    sparkHearts(stage, br.left - sr.left + br.width / 2, br.top - sr.top + 60);
+    setTimeout(function(){ track.classList.remove("celebrate"); }, 3000);
+    setTimeout(function(){
+      stage.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+    }, reduced ? 0 : 350);
+  }
+  async function deliver(btn){
+    if (delivering || btn.classList.contains("picked")) return;
+    delivering = true;
+    document.body.classList.add("is-bloomed");
+    var name = btn.getAttribute("data-name"), tint = btn.getAttribute("data-tint");
+    try {
+      giftMsg.textContent = "Platypus ta " + name + " ta tulte jacche…";
+      var pr = pond.getBoundingClientRect(), fr = btn.getBoundingClientRect();
+      await swimTo(fr.left - pr.left + fr.width / 2);
+      btn.classList.add("picked");
+      btn.disabled = true;
+      sparkHearts(pond, fr.left - pr.left + fr.width / 2, fr.top - pr.top + fr.height / 2);
+      carry.querySelector("svg").style.filter = tint;
+      carry.classList.add("show");
+      giftMsg.textContent = name + " ta tule niyeche — ekhon Neha-r kache niye jacche…";
+      await wait(380);
+      /* bouquet-r thik upore eshe darabe, tarpor ful ta bouquet-te ure bosbe */
+      pr = pond.getBoundingClientRect();
+      var br = bouquet.getBoundingClientRect();
+      await swimTo(br.left - pr.left + br.width / 2);
+      var slot = slots[collected];
+      var carryRect = carry.getBoundingClientRect();
+      carry.classList.remove("show");
+      await flyToSlot(carryRect, slot, tint);
+      slot.style.setProperty("--tint", tint);
+      slot.classList.add("filled", "just-filled");
+      setTimeout(function(){ slot.classList.remove("just-filled"); }, 800);
+      collected++;
+      updateCount();
+      if (collected >= TOTAL) presentBouquet();
+      else {
+        giftMsg.textContent = name + " ta bouquet-te boshe geche. Aro " +
+          (TOTAL - collected) + " ta ful-e touch koro.";
+        petalRain(8);
+      }
+    } finally { delivering = false; }
+  }
+  pondFlowers.forEach(function(btn){
+    btn.addEventListener("click", function(){ deliver(btn); });
+  });
+  document.getElementById("resetBouquet").addEventListener("click", function(){
+    if (delivering) return;
+    collected = 0;
+    pondFlowers.forEach(function(b){ b.classList.remove("picked"); b.disabled = false; });
+    slots.forEach(function(sl){ sl.classList.remove("filled", "just-filled"); sl.style.removeProperty("--tint"); });
+    stage.classList.remove("presented");
+    carry.classList.remove("show");
+    track.classList.remove("manual", "celebrate");
+    track.style.transform = ""; track.style.transitionDuration = "";
+    giftMsg.textContent = "Bouquet ta abar notun kore banano hocche. Pond theke ekta ful-e touch koro to.";
+    updateCount();
+    pond.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+  });
+  updateCount();
+
+
+  /* ================= intro: dark screen, choto choto 2 ta cute biral =================
+     Pray 10 second-er golpo: mon kharap meye biral eka boshe, chokhe pani;
+     chele biral aste aste hete eshe "Are you sad?" jiggges kore, paw diye
+     chokher pani muche hug kore, meye biral hese dey, tarpor sundor fade-e
+     main website ar code typing khule. Skip ache, pore abar dekhao jay. */
+  var intro = document.getElementById("intro");
+  var introBubble = document.getElementById("introBubble");
+  var introBubbleBox = document.getElementById("introBubbleBox");
+  var introSub = document.getElementById("introSub");
+  var introTimers = [], introRunning = false;
+  var INTRO_STAGES = ["s-girl", "s-enter", "s-ask", "s-comfort", "s-hug", "s-smile", "s-final"];
+
+  function inLater(fn, ms){ introTimers.push(setTimeout(fn, ms)); }
+  function setIntroSub(text){
+    introSub.style.opacity = "0";
+    inLater(function(){ introSub.textContent = text; introSub.style.opacity = "1"; }, 210);
+  }
+  function setIntroBubble(text){
+    introBubble.textContent = text;
+    introBubbleBox.classList.remove("pop");
+    void introBubbleBox.getBoundingClientRect();
+    introBubbleBox.classList.add("pop");
+  }
+  function finishIntro(){
+    if (!introRunning) return;
+    introRunning = false;
+    introTimers.forEach(clearTimeout);
+    introTimers = [];
+    intro.classList.remove("playing");
+    intro.classList.add("done");            /* sundor fade-out */
+    document.body.classList.remove("intro-on");
+    play(false);                            /* fade-er majhei code typing shuru */
+  }
+  function startIntro(){
+    introTimers.forEach(clearTimeout);
+    introTimers = [];
+    intro.classList.add("resetting");
+    intro.classList.remove.apply(intro.classList, ["done", "playing"].concat(INTRO_STAGES));
+    introBubbleBox.classList.remove("pop");
+    introBubble.textContent = "Are you sad?";
+    introSub.textContent = "";
+    introSub.style.opacity = "0";
+    document.body.classList.add("intro-on");
+    void intro.offsetWidth;
+    intro.classList.remove("resetting");
+    intro.classList.add("playing");
+    introRunning = true;
+
+    /* 0.45s — blank dark screen-e meye biral, mon kharap, chokhe pani */
+    inLater(function(){
+      intro.classList.add("s-girl");
+      setIntroSub("MEYE BIRAL TAR AJ MON KHARAP…");
+    }, 450);
+    /* 2.35s — chele biral aste aste hete ashtese */
+    inLater(function(){
+      intro.classList.add("s-enter");
+      setIntroSub("KINTU KEU EKJON ASTE ASTE ASHTESE…");
+    }, 2350);
+    /* 4.6s — "Are you sad?" */
+    inLater(function(){
+      intro.classList.add("s-ask");
+      setIntroSub("CHELE BIRAL TA NOROM KORE JIGGES KORLO");
+    }, 4600);
+    /* 6.1s — kache eshe paw diye chokher pani muche dilo */
+    inLater(function(){
+      intro.classList.add("s-comfort");
+      setIntroBubble("Ami achi to…");
+      setIntroSub("PAW DIYE CHOKHER PANI MUCHE DILO");
+    }, 6100);
+    /* 8.1s — hug, choto choto heart vasche */
+    inLater(function(){
+      intro.classList.add("s-hug");
+      setIntroBubble("Ekhon haso to!");
+      setIntroSub("TARPOR SHOKTO KORE HUG KORLO");
+      musicFlourish();
+    }, 8100);
+    /* 8.75s — meye biral hese dilo, papri brishti */
+    inLater(function(){
+      intro.classList.add("s-smile");
+      setIntroSub("ADOR PEYE MEYE BIRAL TA HESE DILO");
+      petalRain(16);
+    }, 8750);
+    /* 9.7s — bubble miliye jay, surprise-er pala */
+    inLater(function(){
+      intro.classList.add("s-final");
+      setIntroSub("MON KHARAP REKHO NA — SURPRISE ASHTESE…");
+    }, 9700);
+    /* 10.4s — fade kore main website */
+    inLater(finishIntro, 10400);
+  }
+  document.getElementById("introSkip").addEventListener("click", finishIntro);
+  document.getElementById("introReplayBtn").addEventListener("click", function(){
+    window.scrollTo(0, 0);
+    if (reduced){ play(false); return; }
+    startIntro();
+  });
+  if (reduced){
+    intro.classList.add("done");
+    document.body.classList.remove("intro-on");
+    play(false);
+  } else {
+    startIntro();
+  }
+
+})();
+</script>
+</body>
+</html>
